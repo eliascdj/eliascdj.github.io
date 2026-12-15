@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://eliascandido.dpdns.org/sitemap.xml
+Sitemap: https://eliascdj.github.io/sitemap.xml
