@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/depth.css">
 
 </head>
 <body data-lang="pt" data-page="ds">
@@ -75,7 +76,7 @@
  <div class="ds-live" data-ds-editor>
   <form class="ds-ctl" aria-label="Controles de tokens" onsubmit="return false">
    <div><label for="t-h">Matiz do acento <output id="o-h">170.6°</output></label><input id="t-h" type="range" min="0" max="360" step="0.1" value="170.6"></div>
-   <div><label for="t-r">Raio dos cantos <output id="o-r">2 px</output></label><input id="t-r" type="range" min="0" max="16" step="1" value="2"></div>
+   <div><label for="t-r">Raio dos cantos <output id="o-r">12 px</output></label><input id="t-r" type="range" min="0" max="32" step="1" value="12"></div>
    <div><label for="t-m">Velocidade do movimento <output id="o-m">1×</output></label><input id="t-m" type="range" min="0" max="2" step="0.1" value="1"><p class="small" style="margin-top:.25rem">0 equivale a movimento reduzido.</p></div>
    <div><label for="t-d">Densidade dos botões <output id="o-d">44 px</output></label><input id="t-d" type="range" min="36" max="56" step="4" value="44"></div>
    <div class="row2"><button class="btn btn--secondary btn--md" type="button" id="t-reset">Restaurar padrão</button><button class="btn btn--primary btn--md" type="button" id="t-copy"><span class="ico ico--copy" aria-hidden="true"></span>Copiar JSON</button></div>
@@ -89,6 +90,23 @@
   <div class="ds-json"><pre tabindex="0"><code id="t-json"></code></pre></div>
  </div>
 </div></section>
+
+<section class="ds-sec" id="superficies" aria-labelledby="ds-s"><div class="wrap">
+ <h2 id="ds-s" class="h2">Superfícies, raios e profundidade.</h2>
+ <p class="lede">Cinco níveis de superfície, oito raios com função própria e quatro degraus de elevação. As razões de contraste abaixo são calculadas no build, com a fórmula da WCAG, a partir dos mesmos valores do CSS.</p>
+ <ul class="ds-surf" aria-label="Níveis de superfície"><li style='background:var(--canvas)'><b>Canvas profundo</b><code>#070809</code></li><li style='background:var(--bg-primary)'><b>Fundo principal</b><code>#0A0B0C</code></li><li style='background:var(--surface-1)'><b>Surface 01</b><code>#101214</code></li><li style='background:var(--surface-2)'><b>Surface 02</b><code>#161A1B</code></li><li style='background:var(--surface-3)'><b>Surface 03</b><code>#202526</code></li></ul>
+ <div class="ds-scroll"><table class="ds-mat"><caption class="sr">Contraste do texto sobre cada superfície</caption><thead><tr><th scope="col">Texto</th><th scope='col'>Canvas profundo</th><th scope='col'>Fundo principal</th><th scope='col'>Surface 01</th><th scope='col'>Surface 02</th><th scope='col'>Surface 03</th></tr></thead><tbody><tr><th scope='row'><span class='ds-dot' style='background:#EEECE7'></span>Principal <code>#EEECE7</code></th><td>17.0:1 <small>AAA</small></td><td>16.7:1 <small>AAA</small></td><td>15.9:1 <small>AAA</small></td><td>14.9:1 <small>AAA</small></td><td>13.1:1 <small>AAA</small></td></tr><tr><th scope='row'><span class='ds-dot' style='background:#B8BEBC'></span>Secundário <code>#B8BEBC</code></th><td>10.6:1 <small>AAA</small></td><td>10.4:1 <small>AAA</small></td><td>9.9:1 <small>AAA</small></td><td>9.3:1 <small>AAA</small></td><td>8.2:1 <small>AAA</small></td></tr><tr><th scope='row'><span class='ds-dot' style='background:#929D99'></span>Complementar <code>#929D99</code></th><td>7.2:1 <small>AAA</small></td><td>7.0:1 <small>AAA</small></td><td>6.7:1 <small>AA</small></td><td>6.3:1 <small>AA</small></td><td>5.5:1 <small>AA</small></td></tr><tr><th scope='row'><span class='ds-dot' style='background:#5EE6BE'></span>Accent <code>#5EE6BE</code></th><td>12.9:1 <small>AAA</small></td><td>12.7:1 <small>AAA</small></td><td>12.1:1 <small>AAA</small></td><td>11.3:1 <small>AAA</small></td><td>10.0:1 <small>AAA</small></td></tr></tbody></table></div>
+ <h3 class="h4" style="margin-top:3rem">Escala de raios</h3>
+ <ul class="ds-radii"><li><span class='ds-rbox' style='border-radius:var(--r-xs)'></span><b>r-xs</b><code>4 px</code><small>indicadores</small></li><li><span class='ds-rbox' style='border-radius:var(--r-sm)'></span><b>r-sm</b><code>8 px</code><small>compactos, amostras</small></li><li><span class='ds-rbox' style='border-radius:var(--r-md)'></span><b>r-md</b><code>12 px</code><small>campos e controles</small></li><li><span class='ds-rbox' style='border-radius:var(--r-lg)'></span><b>r-lg</b><code>16 px</code><small>imagens e blocos</small></li><li><span class='ds-rbox' style='border-radius:var(--r-xl)'></span><b>r-xl</b><code>24 px</code><small>painéis, paleta</small></li><li><span class='ds-rbox' style='border-radius:var(--r-2xl)'></span><b>r-2xl</b><code>32 px</code><small>projetos e retrato</small></li><li><span class='ds-rbox' style='border-radius:var(--r-3xl)'></span><b>r-3xl</b><code>40 px</code><small>grandes contêineres</small></li><li><span class='ds-rbox' style='border-radius:var(--r-pill)'></span><b>r-pill</b><code>9999 px</code><small>botões e seletores</small></li></ul>
+ <h3 class="h4" style="margin-top:3rem">Raios aninhados</h3>
+ <p class="small">Quando um bloco fica dentro de outro, o raio interno é o externo menos o respiro. Assim as curvas ficam paralelas.</p>
+ <div class="ds-nest"><div class="ds-nest-out" id="n-out"><div class="ds-nest-in" id="n-in"></div></div>
+  <div><label for="n-pad">Respiro <output id="n-po">16 px</output></label><input id="n-pad" type="range" min="0" max="48" step="2" value="16"><p class="small">Raio externo 32 px · raio interno <output id="n-ro">16 px</output></p></div></div>
+ <h3 class="h4" style="margin-top:3rem">Elevação e luz</h3>
+ <p class="small">Passe o cursor sobre as superfícies: a luz segue o ponteiro, sem mover nada. Em toque, a luz fica no centro.</p>
+ <ul class="ds-elevs"><li class='ds-elev' style='box-shadow:var(--elev-0)'><b>elev-0</b><small>sobre o fundo, sem sombra</small></li><li class='ds-elev' style='box-shadow:var(--elev-1)'><b>elev-1</b><small>superfície em repouso</small></li><li class='ds-elev' style='box-shadow:var(--elev-2)'><b>elev-2</b><small>projetos e controles em foco</small></li><li class='ds-elev' style='box-shadow:var(--elev-3)'><b>elev-3</b><small>flutua: menu, paleta, retrato</small></li></ul>
+</div></section>
+
 
 <section class="ds-sec" id="botoes" aria-labelledby="ds3"><div class="wrap">
  <h2 id="ds3" class="h2">Button System.</h2>

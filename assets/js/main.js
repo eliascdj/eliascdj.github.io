@@ -255,3 +255,20 @@ if(lb&&lb.showModal){
   d.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==="k"){e.preventDefault();dlg.open?dlg.close():open()}});
 })();
 })();
+
+/* rodada 7: luz que acompanha o cursor e profundidade do hero. Só ponteiro fino, nunca com movimento reduzido. */
+;(function(){
+  if(!matchMedia("(hover:hover) and (pointer:fine)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var sel=".btn,.pc,.hero2-figure",raf=0,last=null;
+  document.addEventListener("pointermove",function(e){
+    var t=e.target.closest&&e.target.closest(sel);if(!t)return;
+    last=[t,e.clientX,e.clientY];
+    if(!raf)raf=requestAnimationFrame(function(){raf=0;var b=last[0],ref=b.classList.contains("pc")?(b.querySelector(".stage")||b):b,r=ref.getBoundingClientRect();
+      b.style.setProperty("--mx",(last[1]-r.left).toFixed(0)+"px");b.style.setProperty("--my",(last[2]-r.top).toFixed(0)+"px")});
+  },{passive:true});
+  var h=document.querySelector(".hero2");
+  if(h){
+    h.addEventListener("pointermove",function(e){var r=h.getBoundingClientRect();h.style.setProperty("--px",((e.clientX-r.left)/r.width*2-1).toFixed(3));h.style.setProperty("--py",((e.clientY-r.top)/r.height*2-1).toFixed(3))},{passive:true});
+    h.addEventListener("pointerleave",function(){h.style.setProperty("--px",0);h.style.setProperty("--py",0)});
+  }
+})();

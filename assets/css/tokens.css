@@ -11,15 +11,16 @@
 /* propriedades registradas: o navegador sabe o tipo, então elas podem ser animadas e validadas */
 @property --accent-h{syntax:"<number>";inherits:true;initial-value:170.6}
 @property --motion-scale{syntax:"<number>";inherits:true;initial-value:1}
-@property --radius-base{syntax:"<length>";inherits:true;initial-value:2px}
-@property --press{syntax:"<number>";inherits:true;initial-value:.97}
+@property --radius-base{syntax:"<length>";inherits:true;initial-value:12px}
+@property --lit{syntax:"<number>";inherits:true;initial-value:0}
+@property --press{syntax:"<number>";inherits:true;initial-value:.98}
 
 /* ---------------------------------------------------------------- 1 primitivos */
 @layer tok-primitive{
 :root{
   /* neutros: matiz frio ~230, luminosidade OKLCH crescente */
-  --p-n-0:#0A0B0C;--p-n-1:#121415;--p-n-2:#1A1D1E;--p-n-3:#2A2E2F;--p-n-4:#3B4041;
-  --p-n-6:#8E938F;--p-n-7:#BDC0BC;--p-n-9:#EEECE7;
+  --p-canvas:#070809;--p-n-0:#0A0B0C;--p-n-1:#101214;--p-n-2:#161A1B;--p-n-25:#202526;--p-n-3:#2A2E2F;--p-n-4:#3B4041;
+  --p-n-6:#929D99;--p-n-7:#B8BEBC;--p-n-9:#EEECE7;
   /* matiz da marca em OKLCH; croma e luminosidade ficam nos semânticos */
   --accent-h:170.6;
   --p-accent-l:.839;--p-accent-c:.132;
@@ -42,7 +43,11 @@
   --gutter:clamp(1.25rem,4vw,3rem);
   --max:1360px;
   /* raios e espessuras */
-  --radius-base:2px;
+  --radius-base:12px;
+  /* escala de raios: cada degrau tem uma função (ver página Design System) */
+  --r-xs:4px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:24px;--r-2xl:32px;--r-3xl:40px;--r-pill:9999px;
+  /* espaço de precisão: 4 8 12 16 20 24 32 40 48 64 80 96 128 160 */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-7:32px;--sp-8:40px;--sp-9:48px;--sp-10:64px;--sp-11:80px;--sp-12:96px;--sp-13:128px;--sp-14:160px;
   --bw-1:1px;--bw-2:2px;
   /* duração: seis degraus, de feedback imediato a momento narrativo */
   --m-instant:80ms;--m-fast:120ms;--m-standard:200ms;--m-moderate:280ms;--m-complex:440ms;--m-cinematic:720ms;
@@ -59,7 +64,7 @@
   --motion-scale:1;
   --dist-s:6px;--dist-m:14px;--dist-l:28px;
   --scale-lift:1.015;
-  --press:.97;
+  --press:.98;
   --stagger:70ms;
 }
 }
@@ -67,15 +72,29 @@
 /* ---------------------------------------------------------------- 2 semânticos */
 @layer tok-semantic{
 :root{
+  --canvas:var(--p-canvas);
   --bg-primary:var(--p-n-0);
-  --bg-secondary:var(--p-n-1);
-  --surface-elevated:var(--p-n-2);
-  --surface-interactive:var(--p-n-2);
+  --surface-1:var(--p-n-1);--surface-2:var(--p-n-2);--surface-3:var(--p-n-25);
+  --bg-secondary:var(--surface-1);
+  --surface-elevated:var(--surface-2);
+  --surface-interactive:var(--surface-2);
   --text-primary:var(--p-n-9);
   --text-secondary:var(--p-n-7);
   --text-muted:var(--p-n-6);
   --border-subtle:var(--p-n-3);
   --border-strong:var(--p-n-4);
+  /* bordas por significado: fio de luz (superfície), contorno (controle), ênfase (seleção) */
+  --border-hair:color-mix(in oklch,white 9%,transparent);
+  --border-edge:color-mix(in oklch,white 14%,transparent);
+  --border-accent:color-mix(in oklch,var(--accent-primary) 55%,transparent);
+  /* iluminação e elevação: ambiente + direcional + realce interno */
+  --light-edge:rgb(255 255 255 / .07);--light-core:rgb(255 255 255 / .16);
+  --elev-0:none;
+  --elev-1:inset 0 1px 0 var(--light-edge),0 1px 2px rgb(0 0 0 / .4),0 8px 24px -12px rgb(0 0 0 / .6);
+  --elev-2:inset 0 1px 0 var(--light-edge),0 2px 4px rgb(0 0 0 / .35),0 18px 40px -16px rgb(0 0 0 / .72);
+  --elev-3:inset 0 1px 0 var(--light-core),0 4px 10px rgb(0 0 0 / .4),0 32px 64px -24px rgb(0 0 0 / .85);
+  --glow-accent:0 0 0 1px var(--border-accent),0 10px 30px -10px color-mix(in oklch,var(--accent-primary) 55%,transparent);
+  --grain-opacity:.035;
   --accent-primary:#5EE6BE;
   --accent-primary:oklch(var(--p-accent-l) var(--p-accent-c) var(--accent-h));
   --accent-on:#04120D;
@@ -99,7 +118,7 @@
   --dur-cinematic:calc(var(--m-cinematic) * var(--motion-scale));
   --ease-standard:var(--c-standard);--ease-entrance:var(--c-entrance);--ease-exit:var(--c-exit);--ease-emphasized:var(--c-emphasized);
   --radius:var(--radius-base);
-  --radius-pill:999px;
+  --radius-pill:var(--r-pill);
   /* nomes antigos, mantidos como apelidos para não quebrar CSS existente */
   --ground:var(--bg-primary);--surface:var(--bg-secondary);--surface-2:var(--surface-elevated);
   --ink:var(--text-primary);--ink-2:var(--text-secondary);--muted:var(--text-muted);
@@ -118,14 +137,14 @@
   --btn-px-xs:.625rem;--btn-px-sm:.875rem;--btn-px-md:1.25rem;--btn-px-lg:1.625rem;--btn-px-xl:2.25rem;
   --btn-fs-xs:.8125rem;--btn-fs-sm:.875rem;--btn-fs-md:.9375rem;--btn-fs-lg:1.0625rem;--btn-fs-xl:1.25rem;
   --btn-gap:.5rem;
-  --btn-radius:var(--radius);
+  --btn-radius:var(--r-pill);
   --btn-weight:600;
   --btn-bg:var(--accent-primary);--btn-fg:var(--accent-on);--btn-bd:transparent;
   --btn-bg-hover:var(--interactive-hover);--btn-bg-pressed:var(--interactive-pressed);
   --btn-motion:var(--dur-fast);
   --btn-ease:var(--ease-standard);
   --nav-indicator:var(--accent-primary);
-  --card-surface:var(--bg-secondary);--card-border:var(--border-subtle);
+  --card-surface:var(--surface-1);--card-border:var(--border-hair);--card-radius:var(--r-xl);
   --input-bg:var(--bg-primary);--input-border:#3A3F41;--input-focus:var(--focus-ring);
   --modal-surface:var(--bg-secondary);
   --tooltip-bg:var(--text-primary);--tooltip-fg:var(--bg-primary);

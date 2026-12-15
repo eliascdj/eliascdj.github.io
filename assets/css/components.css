@@ -20,7 +20,7 @@
   --_bg:var(--btn-bg);--_fg:var(--btn-fg);--_bd:var(--btn-bd);--_bg-h:var(--btn-bg-hover);--_bg-p:var(--btn-bg-pressed);
   position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--btn-gap);
   min-block-size:var(--_h);padding-inline:var(--_px);border:var(--bw-1) solid var(--_bd);border-radius:var(--btn-radius);
-  background:var(--_bg);color:var(--_fg);font:var(--btn-weight) var(--_fs)/1 var(--f-text);letter-spacing:-.005em;
+  background-color:var(--_bg);color:var(--_fg);font:var(--btn-weight) var(--_fs)/1 var(--f-text);letter-spacing:-.005em;
   text-decoration:none;text-align:center;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;
   transition:background-color var(--btn-motion) var(--btn-ease),color var(--btn-motion) var(--btn-ease),border-color var(--btn-motion) var(--btn-ease),transform var(--dur-instant) var(--ease-entrance)}
 .btn .ico{margin-inline:calc(var(--_px) * -.18) 0}
@@ -58,7 +58,7 @@
 
 /* interação por ponteiro fino: o hover só existe onde existe cursor */
 @media (hover:hover){
-  .btn:not(.btn--text):not(:disabled):not([aria-disabled=true]):hover{background:var(--_bg-h)}
+  .btn:not(.btn--text):not(:disabled):not([aria-disabled=true]):hover{background-color:var(--_bg-h)}
   .btn--secondary:hover,.btn--outline:hover{border-color:var(--border-strong)}
   .btn:hover .ico--arrow{transform:translateX(3px)}
   .btn:hover .ico--arrow-ur{transform:translate(2px,-2px)}
@@ -67,20 +67,20 @@
   .btn--featured:hover .ico--arrow{transform:none}
 }
 /* pressionado e selecionado */
-.btn:not(:disabled):not([aria-disabled=true]):active,.btn.is-active,.btn[aria-pressed=true]{background:var(--_bg-p);transform:scale(var(--press));transition-duration:var(--dur-instant)}
-.btn--text:active{background:transparent}
+.btn:not(:disabled):not([aria-disabled=true]):active,.btn.is-active,.btn[aria-pressed=true]{background-color:var(--_bg-p);transform:scale(var(--press));transition-duration:var(--dur-instant)}
+.btn--text:active{background-color:transparent}
 .btn[aria-pressed=true]{--btn-bd:var(--accent-primary)}
 .btn[aria-expanded=true] .ico--chevron{transform:rotate(180deg)}
 /* foco: anel de 2 px que sempre aparece com teclado, nunca coberto por sticky (scroll-padding no html) */
 .btn:focus-visible,.link:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
 .btn.is-focus{outline:2px solid var(--focus-ring);outline-offset:3px}
 /* estados forçados, usados só na página Design System para documentar */
-.btn.is-hover:not(.btn--text){background:var(--_bg-h)}
+.btn.is-hover:not(.btn--text){background-color:var(--_bg-h)}
 .btn.is-hover .ico--arrow{transform:translateX(3px)}
 .btn--text.is-hover{color:var(--accent-primary);text-underline-offset:.45em}
 /* desabilitado: ainda legível, sem hover, sem ponteiro */
-.btn:disabled,.btn[aria-disabled=true]{--btn-bg:var(--bg-secondary);--btn-fg:var(--text-muted);--btn-bd:var(--border-subtle);cursor:not-allowed;transform:none;background:var(--bg-secondary)}
-.btn--text:disabled,.btn--text[aria-disabled=true]{background:transparent;text-decoration-color:var(--border-strong)}
+.btn:disabled,.btn[aria-disabled=true]{--btn-bg:var(--bg-secondary);--btn-fg:var(--text-muted);--btn-bd:var(--border-subtle);cursor:not-allowed;transform:none;background-color:var(--bg-secondary);background-image:none;box-shadow:none}
+.btn--text:disabled,.btn--text[aria-disabled=true]{background-color:transparent;text-decoration-color:var(--border-strong)}
 /* carregando: o rótulo continua ocupando o espaço, então nada se mexe */
 .btn[aria-busy=true]{cursor:progress;pointer-events:none}
 .btn[aria-busy=true]>*{opacity:0}
