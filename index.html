@@ -22,8 +22,8 @@
 <meta name="twitter:image" content="https://eliascdj.github.io/assets/img/og.jpg">
 <meta name="theme-color" content="#0A0B0C">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/InstrumentSerif-normal-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/Geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/SchibstedGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className="js"</script>
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/style.css">
@@ -152,7 +152,37 @@
    </ol>
    <a class="link" href="/work/fiscaliza-sp.html">Ver o case completo →</a>
   </div>
-  <figure class="note-fig"><img src="/assets/img/work/fiscaliza-complete/jornada-020.webp" alt="FiscalizaSP: tela de câmera com moldura de enquadramento, aviso para centralizar a imagem e alternância entre Etiqueta e Embalagem" width="393" height="852" loading="lazy" decoding="async"><figcaption>Tela real do FiscalizaSP (dados de demonstração).</figcaption></figure>
+  <div class="anatomy" data-anatomy>
+ <figure class="note-fig"><div class="hs-wrap"><img src="/assets/img/work/fiscaliza-complete/jornada-020.webp" alt="FiscalizaSP: tela de câmera com moldura de enquadramento, aviso para centralizar a imagem e alternância entre Etiqueta e Embalagem" width="393" height="852" loading="lazy" decoding="async"><button type="button" class="hs" style="--x:9%;--y:15%" id="hs-0" aria-controls="ap-0" aria-pressed="true" aria-label="Moldura de enquadramento"><span></span></button><button type="button" class="hs" style="--x:79%;--y:65%" id="hs-1" aria-controls="ap-1" aria-pressed="false" aria-label="Etiqueta ou Embalagem"><span></span></button><button type="button" class="hs" style="--x:94%;--y:91%" id="hs-2" aria-controls="ap-2" aria-pressed="false" aria-label="Aviso para centralizar"><span></span></button></div><figcaption>Tela real do FiscalizaSP (dados de demonstração). <span class="hs-hint">Toque ou clique nos pontos para ler a decisão por trás de cada elemento.</span></figcaption></figure>
+ <div class="ap-list" aria-live="polite"><section class="ap" id="ap-0" aria-labelledby="ap-h-0">
+ <h3 id="ap-h-0">Moldura de enquadramento</h3>
+ <dl>
+  <div><dt>Problema</dt><dd>Agentes registram em campo, com luz externa e pressa. O desafio documentado: deixar claro o que fotografar (etiqueta, embalagem ou produto). <span class="atag doc">Documentado no case</span></dd></div>
+  <div><dt>Decisão</dt><dd>Moldura sobre a imagem da câmera, com cantos marcados. <span class="atag doc">Documentado no case</span></dd></div>
+  <div><dt>Justificativa</dt><dd>Mostra na própria tela onde o item deve ficar, em vez de depender da memória do agente. <span class="atag read">Minha leitura</span></dd></div>
+  <div><dt>Impacto</dt><dd>Sem medição. O case não tem dado de uso nem de erro.</dd></div>
+  <div><dt>Trade-off</dt><dd>Não documentado. O case não registra as alternativas descartadas.</dd></div>
+ </dl>
+</section><section class="ap" id="ap-1" aria-labelledby="ap-h-1">
+ <h3 id="ap-h-1">Etiqueta ou Embalagem</h3>
+ <dl>
+  <div><dt>Problema</dt><dd>Agentes registram em campo, com luz externa e pressa. O desafio documentado: deixar claro o que fotografar (etiqueta, embalagem ou produto). <span class="atag doc">Documentado no case</span></dd></div>
+  <div><dt>Decisão</dt><dd>Alternância explícita entre Etiqueta e Embalagem, sempre visível acima do botão de captura. <span class="atag doc">Documentado no case</span></dd></div>
+  <div><dt>Justificativa</dt><dd>Responde direto ao desafio documentado: deixar claro o que fotografar. <span class="atag read">Minha leitura</span></dd></div>
+  <div><dt>Impacto</dt><dd>Sem medição. O case não tem dado de uso nem de erro.</dd></div>
+  <div><dt>Trade-off</dt><dd>Não documentado. O case não registra as alternativas descartadas.</dd></div>
+ </dl>
+</section><section class="ap" id="ap-2" aria-labelledby="ap-h-2">
+ <h3 id="ap-h-2">Aviso para centralizar</h3>
+ <dl>
+  <div><dt>Problema</dt><dd>Agentes registram em campo, com luz externa e pressa. O desafio documentado: deixar claro o que fotografar (etiqueta, embalagem ou produto). <span class="atag doc">Documentado no case</span></dd></div>
+  <div><dt>Decisão</dt><dd>Aviso na parte de baixo: centralizar a imagem no foco e tirar a foto da embalagem. <span class="atag doc">Documentado no case</span></dd></div>
+  <div><dt>Justificativa</dt><dd>Instrução no momento da ação, com ícone e texto, sem depender só da cor (padrão registrado no sistema visual do case). <span class="atag read">Minha leitura</span></dd></div>
+  <div><dt>Impacto</dt><dd>Sem medição. O case não tem dado de uso nem de erro.</dd></div>
+  <div><dt>Trade-off</dt><dd>Não documentado. O case não registra as alternativas descartadas.</dd></div>
+ </dl>
+</section></div>
+</div>
  </div>
 </section>
 
@@ -209,11 +239,11 @@
   --accent:#5EE6BE;
   --accent-ink:#04120D;
   --line:#2A2E2F;
-  --f-display:&quot;Instrument Serif&quot;,Georgia,&quot;Times New Roman&quot;,serif;
-  --f-text:&quot;Geist&quot;,ui-sans-serif,system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,sans-serif;
+  --f-display:&quot;Fraunces&quot;,Georgia,&quot;Times New Roman&quot;,serif;
+  --w-display:340;
+  --f-text:&quot;Schibsted Grotesk&quot;,ui-sans-serif,system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,sans-serif;
   --step--1:clamp(.875rem,.85rem + .1vw,.9375rem);
   --step-0:clamp(1.0625rem,1rem + .25vw,1.1875rem);
-  --step-1:clamp(1.25rem,1.1rem + .6vw,1.625rem);
 }</code></pre>
   </div>
  </div>

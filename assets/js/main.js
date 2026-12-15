@@ -49,6 +49,19 @@ if(btn&&menu){
   sync();
 })();
 
+/* anatomia de uma decisão: um ponto por vez; sem JS, os três painéis ficam abertos */
+(function(){
+  var a=$("[data-anatomy]");if(!a)return;
+  var spots=$$(".hs",a),panels=$$(".ap",a);
+  function pick(i,fromUser){
+    spots.forEach(function(s,k){s.setAttribute("aria-pressed",k===i?"true":"false")});
+    panels.forEach(function(p,k){p.hidden=k!==i;p.classList.toggle("on",k===i)});
+    if(fromUser)track("lab_interaction",{tool:"decision_anatomy",item:String(i)});
+  }
+  spots.forEach(function(s,i){s.addEventListener("click",function(){pick(i,true)})});
+  pick(0,false);
+})();
+
 /* troca de idioma preserva a seção */
 var lg=$(".lang");
 if(lg){var base=lg.getAttribute("href");function sync(){lg.setAttribute("href",base.split("#")[0]+(location.hash||""))}sync();addEventListener("hashchange",sync);}

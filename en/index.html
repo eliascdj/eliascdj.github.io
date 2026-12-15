@@ -22,8 +22,8 @@
 <meta name="twitter:image" content="https://eliascdj.github.io/assets/img/og.jpg">
 <meta name="theme-color" content="#0A0B0C">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/InstrumentSerif-normal-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/Geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/SchibstedGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className="js"</script>
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/style.css">
@@ -152,7 +152,37 @@
    </ol>
    <a class="link" href="/en/work/fiscaliza-sp.html">See the full case →</a>
   </div>
-  <figure class="note-fig"><img src="/assets/img/work/fiscaliza-complete/jornada-020.webp" alt="FiscalizaSP: camera screen with a framing guide, a centering prompt and a Label/Packaging toggle" width="393" height="852" loading="lazy" decoding="async"><figcaption>Actual FiscalizaSP screen (demo data).</figcaption></figure>
+  <div class="anatomy" data-anatomy>
+ <figure class="note-fig"><div class="hs-wrap"><img src="/assets/img/work/fiscaliza-complete/jornada-020.webp" alt="FiscalizaSP: camera screen with a framing guide, a centering prompt and a Label/Packaging toggle" width="393" height="852" loading="lazy" decoding="async"><button type="button" class="hs" style="--x:9%;--y:15%" id="hs-0" aria-controls="ap-0" aria-pressed="true" aria-label="Framing guide"><span></span></button><button type="button" class="hs" style="--x:79%;--y:65%" id="hs-1" aria-controls="ap-1" aria-pressed="false" aria-label="Label or Packaging"><span></span></button><button type="button" class="hs" style="--x:94%;--y:91%" id="hs-2" aria-controls="ap-2" aria-pressed="false" aria-label="Centering prompt"><span></span></button></div><figcaption>Actual FiscalizaSP screen (demo data). <span class="hs-hint">Tap or click the dots to read the decision behind each element.</span></figcaption></figure>
+ <div class="ap-list" aria-live="polite"><section class="ap" id="ap-0" aria-labelledby="ap-h-0">
+ <h3 id="ap-h-0">Framing guide</h3>
+ <dl>
+  <div><dt>Problem</dt><dd>Agents record in the field, with outdoor light and little time. The documented challenge: make clear what to photograph (label, packaging or product). <span class="atag doc">Documented in the case</span></dd></div>
+  <div><dt>Decision</dt><dd>A framing guide over the camera image, with marked corners. <span class="atag doc">Documented in the case</span></dd></div>
+  <div><dt>Rationale</dt><dd>It shows on the screen itself where the item should sit, instead of relying on the agent’s memory. <span class="atag read">My reading</span></dd></div>
+  <div><dt>Impact</dt><dd>Not measured. The case has no usage or error data.</dd></div>
+  <div><dt>Trade-off</dt><dd>Not documented. The case does not record the alternatives that were discarded.</dd></div>
+ </dl>
+</section><section class="ap" id="ap-1" aria-labelledby="ap-h-1">
+ <h3 id="ap-h-1">Label or Packaging</h3>
+ <dl>
+  <div><dt>Problem</dt><dd>Agents record in the field, with outdoor light and little time. The documented challenge: make clear what to photograph (label, packaging or product). <span class="atag doc">Documented in the case</span></dd></div>
+  <div><dt>Decision</dt><dd>An explicit Label/Packaging toggle, always visible above the capture button. <span class="atag doc">Documented in the case</span></dd></div>
+  <div><dt>Rationale</dt><dd>It answers the documented challenge directly: make clear what to photograph. <span class="atag read">My reading</span></dd></div>
+  <div><dt>Impact</dt><dd>Not measured. The case has no usage or error data.</dd></div>
+  <div><dt>Trade-off</dt><dd>Not documented. The case does not record the alternatives that were discarded.</dd></div>
+ </dl>
+</section><section class="ap" id="ap-2" aria-labelledby="ap-h-2">
+ <h3 id="ap-h-2">Centering prompt</h3>
+ <dl>
+  <div><dt>Problem</dt><dd>Agents record in the field, with outdoor light and little time. The documented challenge: make clear what to photograph (label, packaging or product). <span class="atag doc">Documented in the case</span></dd></div>
+  <div><dt>Decision</dt><dd>A prompt at the bottom: center the image in focus and photograph the packaging. <span class="atag doc">Documented in the case</span></dd></div>
+  <div><dt>Rationale</dt><dd>Instruction at the moment of action, with icon and text, not relying on color alone (a pattern recorded in the case’s visual system). <span class="atag read">My reading</span></dd></div>
+  <div><dt>Impact</dt><dd>Not measured. The case has no usage or error data.</dd></div>
+  <div><dt>Trade-off</dt><dd>Not documented. The case does not record the alternatives that were discarded.</dd></div>
+ </dl>
+</section></div>
+</div>
  </div>
 </section>
 
@@ -209,11 +239,11 @@
   --accent:#5EE6BE;
   --accent-ink:#04120D;
   --line:#2A2E2F;
-  --f-display:&quot;Instrument Serif&quot;,Georgia,&quot;Times New Roman&quot;,serif;
-  --f-text:&quot;Geist&quot;,ui-sans-serif,system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,sans-serif;
+  --f-display:&quot;Fraunces&quot;,Georgia,&quot;Times New Roman&quot;,serif;
+  --w-display:340;
+  --f-text:&quot;Schibsted Grotesk&quot;,ui-sans-serif,system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,sans-serif;
   --step--1:clamp(.875rem,.85rem + .1vw,.9375rem);
   --step-0:clamp(1.0625rem,1rem + .25vw,1.1875rem);
-  --step-1:clamp(1.25rem,1.1rem + .6vw,1.625rem);
 }</code></pre>
   </div>
  </div>
