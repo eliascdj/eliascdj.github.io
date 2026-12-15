@@ -160,3 +160,12 @@ pre,.boardwrap img,.case-phones img,.case-board img,.boards img,.shots img,.feat
 .heur section:focus-within{border-color:var(--border-accent);box-shadow:var(--elev-2)}
 @media (hover:hover){.heur section:hover{border-color:var(--border-edge);box-shadow:var(--elev-2)}}
 .ficha{border-radius:var(--r-xl);overflow:hidden}
+
+/* card do case Cadim (variante cadim): capa em 16:9 sobre fundo creme, categorias em cápsulas */
+.pc--cadim .stage{background:#F8EFE1;aspect-ratio:16 / 9}
+.pc--cadim .stage img{inline-size:100%;block-size:100%;object-fit:cover;border-radius:0}
+.pc--cadim .pc-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--sp-5,1.25rem) var(--sp-6,1.5rem);margin-top:var(--sp-6,1.5rem);align-items:end}
+.pc--cadim .pc-head{grid-column:1 / span 7}.pc--cadim .pc-text{grid-column:8 / -1}
+.pc-cats{display:flex;flex-wrap:wrap;gap:var(--sp-2,.5rem);margin:var(--sp-4,1rem) 0 0;padding:0;list-style:none}
+.pc-cats li{padding:.3rem .8rem;border-radius:var(--r-pill);border:1px solid var(--border-edge,rgb(238 236 231 / .18));font-size:.8125rem;color:var(--text-secondary)}
+@media (max-width:640px){.pc--cadim .pc-row{grid-template-columns:minmax(0,1fr)}.pc--cadim .pc-row>*{grid-column:1 / -1}}
