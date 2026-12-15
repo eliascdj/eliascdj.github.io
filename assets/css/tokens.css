@@ -23,6 +23,21 @@
   --gutter:clamp(1.25rem,4vw,3rem);
   --max:1360px;
   --radius:2px;
+  /* motion: duracoes por funcao (feedback, microinteracao, estado, estrutura, narrativa) */
+  --dur-instant:100ms;
+  --dur-micro:160ms;
+  --dur-state:260ms;
+  --dur-struct:420ms;
+  --dur-story:700ms;
+  /* curvas: saida para o que entra, entrada e saida para o que muda de lugar, enfase para o que se revela */
   --ease:cubic-bezier(.2,.7,.2,1);
-  --dur:.28s;
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+  --ease-inout:cubic-bezier(.65,0,.35,1);
+  --ease-emph:cubic-bezier(.16,1,.3,1);
+  --ease-spring:linear(0,.5 12%,.93 28%,1.04 42%,1.02 58%,1 75%,1);
+  /* deslocamento, escala e escalonamento */
+  --dist-s:6px;--dist-m:14px;--dist-l:28px;
+  --scale-press:.97;--scale-lift:1.015;
+  --stagger:70ms;
+  --dur:var(--dur-state);
 }

@@ -26,6 +26,29 @@ if(btn&&menu){
   $$("a",menu).forEach(function(a){a.addEventListener("click",function(){menu.classList.remove("open");btn.setAttribute("aria-expanded","false")})});
 }
 
+/* mapa de competências: uma aberta por vez; acende os projetos ligados. Sem JS, todas ficam abertas. */
+(function(){
+  var m=$("[data-cmap]");if(!m)return;
+  var rows=$$(".cmap-row",m),heads=$$(".cmap-head span[data-i]",m);
+  function show(row,open){
+    var b=$(".cmap-btn",row),p=$(".cmap-panel",row);
+    b.setAttribute("aria-expanded",open?"true":"false");p.hidden=!open;row.classList.toggle("open",open);
+  }
+  function sync(){
+    var on=[];rows.forEach(function(r){if(r.classList.contains("open")&&r.dataset.cols)on=on.concat(r.dataset.cols.split(","))});
+    heads.forEach(function(h){h.classList.toggle("on",on.indexOf(h.dataset.i)>-1)});
+  }
+  rows.forEach(function(r,i){
+    show(r,i===0);
+    $(".cmap-btn",r).addEventListener("click",function(){
+      var willOpen=!r.classList.contains("open");
+      rows.forEach(function(x){show(x,false)});show(r,willOpen);sync();
+      track("lab_interaction",{tool:"competency_map",skill:String(i),open:willOpen});
+    });
+  });
+  sync();
+})();
+
 /* troca de idioma preserva a seção */
 var lg=$(".lang");
 if(lg){var base=lg.getAttribute("href");function sync(){lg.setAttribute("href",base.split("#")[0]+(location.hash||""))}sync();addEventListener("hashchange",sync);}
