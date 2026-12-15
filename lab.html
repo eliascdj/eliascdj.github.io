@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab · Auditor heurístico e simulador de impacto · Elias Cândido</title>
+<meta name="description" content="Duas ferramentas no navegador: auditor com 10 heurísticas de Nielsen e 18 diretrizes para IA, e simulador de impacto com fórmulas abertas.">
+<link rel="canonical" href="https://eliascandido.dpdns.org/lab.html">
+<link rel="alternate" hreflang="pt-BR" href="https://eliascandido.dpdns.org/lab.html">
+<link rel="alternate" hreflang="en" href="https://eliascandido.dpdns.org/en/lab.html">
+<link rel="alternate" hreflang="x-default" href="https://eliascandido.dpdns.org/lab.html">
+<meta property="og:title" content="Lab · Auditor heurístico e simulador de impacto · Elias Cândido">
+<meta property="og:description" content="Duas ferramentas no navegador: auditor com 10 heurísticas de Nielsen e 18 diretrizes para IA, e simulador de impacto com fórmulas abertas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eliascandido.dpdns.org/lab.html">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://eliascandido.dpdns.org/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lab · Auditor heurístico e simulador de impacto · Elias Cândido">
+<meta name="twitter:description" content="Duas ferramentas no navegador: auditor com 10 heurísticas de Nielsen e 18 diretrizes para IA, e simulador de impacto com fórmulas abertas.">
+<meta name="twitter:image" content="https://eliascandido.dpdns.org/assets/img/og.jpg">
+<meta name="theme-color" content="#0A0B0C">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/InstrumentSerif-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className="js"</script>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+</head>
+<body data-lang="pt" data-page="lab">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top">
+ <nav class="wrap bar" aria-label="Principal">
+  <a class="brand" href="/" aria-label="Elias Cândido, início">Elias Cândido</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+   <ul>
+    <li><a href="/#projetos">Projetos</a></li>
+    <li><a href="/#como">Como trabalho</a></li>
+    <li><a href="/#ia">IA</a></li>
+    <li><a href="/lab.html" aria-current="page">Lab</a></li>
+    <li><a href="/sobre.html">Sobre</a></li>
+   </ul>
+   <a class="lang" href="/en/lab.html" hreflang="en" lang="en" data-evt="language_change" aria-label="Mudar para inglês">EN</a>
+   <a class="btn" href="mailto:eliasuxre@gmail.com" data-evt="contact_click" data-evt-where="header">Falar com Elias</a>
+  </div>
+ </nav>
+</header>
+
+<main id="conteudo">
+<section class="case-hero" aria-labelledby="h1"><div class="wrap">
+ <h1 id="h1" class="display">Lab</h1>
+ <p class="lede big">Duas ferramentas que funcionam de verdade. Nada é enviado a servidor, não há IA simulada e os dados ficam no seu navegador. São projetos de laboratório, não trabalhos de clientes.</p>
+</div></section>
+
+<section class="sec" id="auditor" aria-labelledby="a-h"><div class="wrap">
+ <h2 id="a-h" class="h2">Auditor heurístico</h2>
+ <p class="lede">Registre problemas por heurística, dê severidade de 0 a 4 (escala de Nielsen) e exporte um relatório em Markdown. O auditor organiza o seu julgamento. Quem avalia é você.</p>
+ <div id="auditor-app" class="tool"></div>
+ <p class="hint small">Fontes: as 10 heurísticas de usabilidade de Jakob Nielsen (Nielsen Norman Group) e as 18 diretrizes de interação humano-IA de Amershi et al. (Microsoft, CHI 2019). As descrições são paráfrases minhas.</p>
+ <noscript><p class="flag">Esta ferramenta precisa de JavaScript.</p></noscript>
+</div></section>
+
+<section class="sec alt" id="simulador" aria-labelledby="s-h"><div class="wrap">
+ <h2 id="s-h" class="h2">Simulador de impacto</h2>
+ <p class="lede">Você informa os seus números e o simulador aplica as fórmulas abertas abaixo. O resultado é uma simulação com as suas premissas. Não é resultado de nenhum projeto meu.</p>
+ <div id="sim-app" class="tool"></div>
+ <noscript><p class="flag">Esta ferramenta precisa de JavaScript.</p></noscript>
+</div></section>
+<script type="application/json" id="lab-data">{"lang": "pt", "sets": {"nielsen": [{"n": "Visibilidade do status do sistema", "d": "O sistema informa o que está acontecendo, em tempo razoável."}, {"n": "Correspondência com o mundo real", "d": "Linguagem, conceitos e ordem seguem o que as pessoas conhecem."}, {"n": "Controle e liberdade do usuário", "d": "Dá para desfazer, voltar, cancelar e sair de um estado indesejado."}, {"n": "Consistência e padrões", "d": "Mesma coisa, mesmo nome, mesmo comportamento. Convenções da plataforma respeitadas."}, {"n": "Prevenção de erros", "d": "O desenho evita o erro antes de pedir confirmação."}, {"n": "Reconhecimento em vez de memorização", "d": "Opções e informações estão visíveis quando necessárias."}, {"n": "Flexibilidade e eficiência de uso", "d": "Atalhos e caminhos rápidos para quem já domina, sem atrapalhar iniciantes."}, {"n": "Design estético e minimalista", "d": "Cada elemento disputa atenção: o que não ajuda, sai."}, {"n": "Ajuda a reconhecer, diagnosticar e corrigir erros", "d": "Mensagens em linguagem simples, dizendo o problema e como resolver."}, {"n": "Ajuda e documentação", "d": "Se precisar de ajuda, ela é fácil de achar, curta e orientada à tarefa."}], "humanai": [{"n": "Deixar claro o que o sistema faz", "d": "Desde o início, a pessoa entende o que a IA é capaz de fazer."}, {"n": "Deixar claro o quão bem ele faz", "d": "A pessoa entende com que frequência a IA pode errar."}, {"n": "Agir no momento certo", "d": "A IA age ou interrompe conforme a tarefa e o ambiente de agora."}, {"n": "Mostrar informação relevante ao contexto", "d": "O que aparece serve à tarefa e ao ambiente em que a pessoa está."}, {"n": "Respeitar normas sociais e culturais", "d": "Tom, linguagem e comportamento são os que a pessoa espera naquele contexto."}, {"n": "Reduzir vieses sociais", "d": "Linguagem e comportamento não reforçam estereótipos injustos."}, {"n": "Facilitar acionar a IA", "d": "É fácil pedir o serviço da IA quando se precisa dele."}, {"n": "Facilitar dispensar a IA", "d": "É fácil ignorar ou dispensar o que a pessoa não quer."}, {"n": "Facilitar corrigir", "d": "É fácil editar, refinar ou recuperar quando a IA erra."}, {"n": "Restringir o escopo na dúvida", "d": "Se há incerteza, a IA pede esclarecimento ou reduz o que faz, em vez de adivinhar."}, {"n": "Explicar por que agiu assim", "d": "A pessoa consegue ver por que o sistema fez o que fez."}, {"n": "Lembrar interações recentes", "d": "O sistema guarda o contexto recente para a pessoa não repetir."}, {"n": "Aprender com o comportamento", "d": "A experiência se personaliza a partir do que a pessoa faz."}, {"n": "Atualizar com cautela", "d": "Mudanças de comportamento não surpreendem nem atrapalham."}, {"n": "Incentivar feedback granular", "d": "A pessoa pode dizer, durante o uso, o que prefere."}, {"n": "Mostrar as consequências das ações", "d": "Fica claro como o que a pessoa faz muda o comportamento da IA."}, {"n": "Oferecer controles globais", "d": "A pessoa pode ajustar o que a IA monitora e como se comporta."}, {"n": "Avisar sobre mudanças", "d": "A pessoa é informada quando o sistema passa a fazer algo novo."}]}, "sev": ["0 · Não é problema", "1 · Cosmético", "2 · Menor", "3 · Maior", "4 · Catastrófico"]}</script>
+</main>
+<script src="/assets/js/lab.js" defer></script>
+<section class="contact" id="contato" aria-labelledby="ct-h">
+ <div class="wrap contact-grid">
+  <div>
+   <h2 id="ct-h" class="h2">Vamos conversar sobre o seu produto.</h2>
+   <p class="lede">Escreva com o contexto e o prazo. Respondo por e-mail ou no LinkedIn.</p>
+  </div>
+  <div class="contact-actions">
+   <a class="btn big" href="mailto:eliasuxre@gmail.com?subject=Conversa%20sobre%20oportunidade" data-evt="contact_click" data-evt-where="footer">eliasuxre@gmail.com</a>
+   <button class="btn ghost" type="button" data-copy="eliasuxre@gmail.com" data-done="Copiado">Copiar e-mail</button>
+   <a class="link" href="https://www.linkedin.com/in/eliascandido" rel="noopener" target="_blank" data-evt="linkedin_click">LinkedIn<span class="sr"> (abre em nova aba)</span></a>
+   <a class="link" href="/elias-candido-curriculo.pdf" download data-evt="resume_download">Currículo (PDF)</a>
+  </div>
+ </div>
+</section>
+<footer class="foot">
+ <div class="wrap foot-row">
+  <p>© <span data-year>2026</span> Elias Cândido · Brasília, DF</p>
+  <p>Telas e pranchas de clientes são exibidas como material de portfólio. Projetos marcados como conceituais não são trabalho oficial das marcas citadas.</p>
+ </div>
+</footer>
+<dialog id="lb" aria-label="Visualizador de imagem"><div class="lb-bar"><span id="lb-cap"></span><div><button type="button" id="lb-prev" aria-label="Anterior">←</button><button type="button" id="lb-next" aria-label="Próxima">→</button><button type="button" id="lb-x" aria-label="Fechar">×</button></div></div><img id="lb-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></dialog>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

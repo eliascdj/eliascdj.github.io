@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab · Heuristic auditor and impact simulator · Elias Cândido</title>
+<meta name="description" content="Two working browser tools: an auditor with Nielsen’s 10 heuristics and an impact simulator with transparent formulas. Lab projects.">
+<link rel="canonical" href="https://eliascandido.dpdns.org/en/lab.html">
+<link rel="alternate" hreflang="pt-BR" href="https://eliascandido.dpdns.org/lab.html">
+<link rel="alternate" hreflang="en" href="https://eliascandido.dpdns.org/en/lab.html">
+<link rel="alternate" hreflang="x-default" href="https://eliascandido.dpdns.org/lab.html">
+<meta property="og:title" content="Lab · Heuristic auditor and impact simulator · Elias Cândido">
+<meta property="og:description" content="Two working browser tools: an auditor with Nielsen’s 10 heuristics and an impact simulator with transparent formulas. Lab projects.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eliascandido.dpdns.org/en/lab.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:image" content="https://eliascandido.dpdns.org/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lab · Heuristic auditor and impact simulator · Elias Cândido">
+<meta name="twitter:description" content="Two working browser tools: an auditor with Nielsen’s 10 heuristics and an impact simulator with transparent formulas. Lab projects.">
+<meta name="twitter:image" content="https://eliascandido.dpdns.org/assets/img/og.jpg">
+<meta name="theme-color" content="#0A0B0C">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/InstrumentSerif-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className="js"</script>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+</head>
+<body data-lang="en" data-page="lab">
+<a class="skip" href="#conteudo">Skip to content</a>
+<header class="top">
+ <nav class="wrap bar" aria-label="Main">
+  <a class="brand" href="/en/" aria-label="Elias Cândido, home">Elias Cândido</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="menu" id="menu">
+   <ul>
+    <li><a href="/en/#projetos">Work</a></li>
+    <li><a href="/en/#como">How I work</a></li>
+    <li><a href="/en/#ia">AI</a></li>
+    <li><a href="/en/lab.html" aria-current="page">Lab</a></li>
+    <li><a href="/en/about.html">About</a></li>
+   </ul>
+   <a class="lang" href="/lab.html" hreflang="pt-BR" lang="pt-BR" data-evt="language_change" aria-label="Switch to Portuguese">PT</a>
+   <a class="btn" href="mailto:eliasuxre@gmail.com" data-evt="contact_click" data-evt-where="header">Get in touch</a>
+  </div>
+ </nav>
+</header>
+
+<main id="conteudo">
+<section class="case-hero" aria-labelledby="h1"><div class="wrap">
+ <h1 id="h1" class="display">Lab</h1>
+ <p class="lede big">Two tools that really work. Nothing is sent to a server, there is no simulated AI and your data stays in your browser. These are lab projects, not client work.</p>
+</div></section>
+
+<section class="sec" id="auditor" aria-labelledby="a-h"><div class="wrap">
+ <h2 id="a-h" class="h2">Heuristic auditor</h2>
+ <p class="lede">Log issues per heuristic, rate severity 0 to 4 (Nielsen’s scale) and export a Markdown report. The auditor organizes your judgment. You are the evaluator.</p>
+ <div id="auditor-app" class="tool"></div>
+ <p class="hint small">Sources: Jakob Nielsen’s 10 usability heuristics (Nielsen Norman Group) and the 18 human-AI interaction guidelines by Amershi et al. (Microsoft, CHI 2019). The descriptions are my own paraphrases.</p>
+ <noscript><p class="flag">This tool needs JavaScript.</p></noscript>
+</div></section>
+
+<section class="sec alt" id="simulador" aria-labelledby="s-h"><div class="wrap">
+ <h2 id="s-h" class="h2">Impact simulator</h2>
+ <p class="lede">You enter your numbers and the simulator applies the open formulas below. The output is a simulation with your assumptions. It is not the result of any project of mine.</p>
+ <div id="sim-app" class="tool"></div>
+ <noscript><p class="flag">This tool needs JavaScript.</p></noscript>
+</div></section>
+<script type="application/json" id="lab-data">{"lang": "en", "sets": {"nielsen": [{"n": "Visibility of system status", "d": "The system keeps people informed about what is going on, within reasonable time."}, {"n": "Match between system and the real world", "d": "Language, concepts and order follow what people already know."}, {"n": "User control and freedom", "d": "People can undo, go back, cancel and leave an unwanted state."}, {"n": "Consistency and standards", "d": "Same thing, same name, same behavior. Platform conventions respected."}, {"n": "Error prevention", "d": "The design prevents the error before asking for confirmation."}, {"n": "Recognition rather than recall", "d": "Options and information are visible when needed."}, {"n": "Flexibility and efficiency of use", "d": "Shortcuts and fast paths for experts without hindering novices."}, {"n": "Aesthetic and minimalist design", "d": "Every element competes for attention: what does not help, goes."}, {"n": "Help users recognize, diagnose and recover from errors", "d": "Plain-language messages that state the problem and how to fix it."}, {"n": "Help and documentation", "d": "If help is needed, it is easy to find, short and task-oriented."}], "humanai": [{"n": "Make clear what the system can do", "d": "From the start, people understand what the AI is capable of doing."}, {"n": "Make clear how well it does it", "d": "People understand how often the AI may be wrong."}, {"n": "Time services by context", "d": "The AI acts or interrupts based on the current task and environment."}, {"n": "Show contextually relevant information", "d": "What appears serves the task and environment the person is in."}, {"n": "Match social and cultural norms", "d": "Tone, language and behavior are what the person expects in that context."}, {"n": "Mitigate social bias", "d": "Language and behavior do not reinforce unfair stereotypes."}, {"n": "Support efficient invocation", "d": "It is easy to request the AI's service when needed."}, {"n": "Support efficient dismissal", "d": "It is easy to dismiss or ignore what the person does not want."}, {"n": "Support efficient correction", "d": "It is easy to edit, refine or recover when the AI is wrong."}, {"n": "Scope services when in doubt", "d": "When uncertain, the AI asks for clarification or does less instead of guessing."}, {"n": "Make clear why it did that", "d": "People can see why the system did what it did."}, {"n": "Remember recent interactions", "d": "The system keeps recent context so people do not have to repeat themselves."}, {"n": "Learn from user behavior", "d": "The experience personalizes from what the person does."}, {"n": "Update and adapt cautiously", "d": "Behavior changes do not surprise or disrupt."}, {"n": "Encourage granular feedback", "d": "People can say what they prefer during normal use."}, {"n": "Convey the consequences of actions", "d": "It is clear how what the person does changes the AI's behavior."}, {"n": "Provide global controls", "d": "People can adjust what the AI monitors and how it behaves."}, {"n": "Notify users about changes", "d": "People are told when the system gains new abilities or changes."}]}, "sev": ["0 · Not a problem", "1 · Cosmetic", "2 · Minor", "3 · Major", "4 · Catastrophic"]}</script>
+</main>
+<script src="/assets/js/lab.js" defer></script>
+<section class="contact" id="contato" aria-labelledby="ct-h">
+ <div class="wrap contact-grid">
+  <div>
+   <h2 id="ct-h" class="h2">Let's talk about your product.</h2>
+   <p class="lede">Write with the context and the timeline. I reply by e-mail or on LinkedIn.</p>
+  </div>
+  <div class="contact-actions">
+   <a class="btn big" href="mailto:eliasuxre@gmail.com?subject=Conversation%20about%20an%20opportunity" data-evt="contact_click" data-evt-where="footer">eliasuxre@gmail.com</a>
+   <button class="btn ghost" type="button" data-copy="eliasuxre@gmail.com" data-done="Copied">Copy e-mail</button>
+   <a class="link" href="https://www.linkedin.com/in/eliascandido" rel="noopener" target="_blank" data-evt="linkedin_click">LinkedIn<span class="sr"> (opens in a new tab)</span></a>
+   <a class="link" href="/elias-candido-curriculo.pdf" download data-evt="resume_download">Résumé (PDF)</a>
+  </div>
+ </div>
+</section>
+<footer class="foot">
+ <div class="wrap foot-row">
+  <p>© <span data-year>2026</span> Elias Cândido · Brasília, Brazil</p>
+  <p>Client screens and boards are shown as portfolio material. Projects marked conceptual are not official work for the brands mentioned.</p>
+ </div>
+</footer>
+<dialog id="lb" aria-label="Image viewer"><div class="lb-bar"><span id="lb-cap"></span><div><button type="button" id="lb-prev" aria-label="Previous">←</button><button type="button" id="lb-next" aria-label="Next">→</button><button type="button" id="lb-x" aria-label="Close">×</button></div></div><img id="lb-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></dialog>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
