@@ -1,43 +1,149 @@
 @font-face{font-family:"Fraunces";src:url("/assets/fonts/Fraunces-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Schibsted Grotesk";src:url("/assets/fonts/SchibstedGrotesk-var.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+
+/* Sistema de tokens em 4 camadas. Quem consome só lê as camadas 2 a 4.
+   1 primitivos: valores crus, sem significado
+   2 semânticos: o que o valor significa
+   3 de componente: decisões de cada componente
+   4 de contexto: o que muda conforme página, preferência do usuário ou dispositivo */
+@layer tok-primitive, tok-semantic, tok-component, tok-context;
+
+/* propriedades registradas: o navegador sabe o tipo, então elas podem ser animadas e validadas */
+@property --accent-h{syntax:"<number>";inherits:true;initial-value:170.6}
+@property --motion-scale{syntax:"<number>";inherits:true;initial-value:1}
+@property --radius-base{syntax:"<length>";inherits:true;initial-value:2px}
+@property --press{syntax:"<number>";inherits:true;initial-value:.97}
+
+/* ---------------------------------------------------------------- 1 primitivos */
+@layer tok-primitive{
 :root{
-  --ground:#0A0B0C;
-  --surface:#121415;
-  --surface-2:#1A1D1E;
-  --ink:#EEECE7;
-  --ink-2:#BDC0BC;
-  --muted:#8E938F;
-  --accent:#5EE6BE;
-  --accent-ink:#04120D;
-  --line:#2A2E2F;
+  /* neutros: matiz frio ~230, luminosidade OKLCH crescente */
+  --p-n-0:#0A0B0C;--p-n-1:#121415;--p-n-2:#1A1D1E;--p-n-3:#2A2E2F;--p-n-4:#3B4041;
+  --p-n-6:#8E938F;--p-n-7:#BDC0BC;--p-n-9:#EEECE7;
+  /* matiz da marca em OKLCH; croma e luminosidade ficam nos semânticos */
+  --accent-h:170.6;
+  --p-accent-l:.839;--p-accent-c:.132;
+  /* feedback */
+  --p-green:#58D68D;--p-red:#FF9B8E;--p-amber:#F2C260;--p-blue:#8DB8FF;
+  /* tipografia */
   --f-display:"Fraunces",Georgia,"Times New Roman",serif;
   --w-display:340;
   --f-text:"Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-code:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --step--1:clamp(.875rem,.85rem + .1vw,.9375rem);
   --step-0:clamp(1.0625rem,1rem + .25vw,1.1875rem);
   --step-1:clamp(1.25rem,1.1rem + .6vw,1.625rem);
   --step-2:clamp(1.6rem,1.3rem + 1.2vw,2.4rem);
   --step-3:clamp(2rem,1.5rem + 2.3vw,3.5rem);
   --step-4:clamp(2.4rem,1.4rem + 4.3vw,5.9rem);
+  --step-5:clamp(3.6rem,1rem + 11.6vw,12.5rem);
+  /* espaço em escala de 1,5 a partir de .25rem */
   --s-1:.25rem;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4.5rem;--s-9:7rem;--s-10:10rem;
   --gutter:clamp(1.25rem,4vw,3rem);
   --max:1360px;
-  --radius:2px;
-  /* motion: duracoes por funcao (feedback, microinteracao, estado, estrutura, narrativa) */
-  --dur-instant:100ms;
-  --dur-micro:160ms;
-  --dur-state:260ms;
-  --dur-struct:420ms;
-  --dur-story:700ms;
-  /* curvas: saida para o que entra, entrada e saida para o que muda de lugar, enfase para o que se revela */
-  --ease:cubic-bezier(.2,.7,.2,1);
-  --ease-out:cubic-bezier(.2,.7,.2,1);
-  --ease-inout:cubic-bezier(.65,0,.35,1);
-  --ease-emph:cubic-bezier(.16,1,.3,1);
-  --ease-spring:linear(0,.5 12%,.93 28%,1.04 42%,1.02 58%,1 75%,1);
-  /* deslocamento, escala e escalonamento */
+  /* raios e espessuras */
+  --radius-base:2px;
+  --bw-1:1px;--bw-2:2px;
+  /* duração: seis degraus, de feedback imediato a momento narrativo */
+  --m-instant:80ms;--m-fast:120ms;--m-standard:200ms;--m-moderate:280ms;--m-complex:440ms;--m-cinematic:720ms;
+  /* curvas: valores medidos em Linear (.25,.46,.45,.94) e Emil Kowalski (0,0,.2,1), mais as nossas */
+  --c-standard:cubic-bezier(.25,.46,.45,.94);
+  --c-entrance:cubic-bezier(0,0,.2,1);
+  --c-exit:cubic-bezier(.4,0,1,1);
+  --c-emphasized:cubic-bezier(.16,1,.3,1);
+  --c-inout:cubic-bezier(.65,0,.35,1);
+  /* molas por simulação de oscilador amortecido (liberam em 661, 308 e 369 ms) */
+  --spring-soft:linear(0,.077,.248,.464,.67,.851,.984,1.074,1.12,1.134,1.125,1.102,1.074,1.045,1.021,1.003,.991,.984,.982,.983,.986,1);
+  --spring-responsive:linear(0,.044,.149,.287,.425,.57,.702,.807,.898,.968,1.015,1.048,1.066,1.073,1.073,1.067,1.058,1.047,1.037,1.027,1.018,1);
+  --spring-controlled:linear(0,.042,.135,.241,.357,.46,.558,.643,.711,.771,.817,.857,.888,.913,.933,.948,.96,.969,.977,.982,.986,1);
+  --motion-scale:1;
   --dist-s:6px;--dist-m:14px;--dist-l:28px;
-  --scale-press:.97;--scale-lift:1.015;
+  --scale-lift:1.015;
+  --press:.97;
   --stagger:70ms;
-  --dur:var(--dur-state);
+}
+}
+
+/* ---------------------------------------------------------------- 2 semânticos */
+@layer tok-semantic{
+:root{
+  --bg-primary:var(--p-n-0);
+  --bg-secondary:var(--p-n-1);
+  --surface-elevated:var(--p-n-2);
+  --surface-interactive:var(--p-n-2);
+  --text-primary:var(--p-n-9);
+  --text-secondary:var(--p-n-7);
+  --text-muted:var(--p-n-6);
+  --border-subtle:var(--p-n-3);
+  --border-strong:var(--p-n-4);
+  --accent-primary:#5EE6BE;
+  --accent-primary:oklch(var(--p-accent-l) var(--p-accent-c) var(--accent-h));
+  --accent-on:#04120D;
+  --accent-on:oklch(.167 .024 var(--accent-h));
+  --accent-secondary:color-mix(in oklch,var(--accent-primary) 22%,var(--bg-primary));
+  --interactive-hover:#8AF0D2;
+  --interactive-hover:color-mix(in oklch,var(--accent-primary) 82%,white);
+  --interactive-pressed:color-mix(in oklch,var(--accent-primary) 84%,black);
+  --interactive-surface-hover:color-mix(in oklch,var(--surface-interactive) 88%,white);
+  --focus-ring:var(--accent-primary);
+  --feedback-success:var(--p-green);
+  --feedback-error:var(--p-red);
+  --feedback-warning:var(--p-amber);
+  --feedback-info:var(--p-blue);
+  /* velocidade: o fator 0 desliga o movimento (movimento reduzido) */
+  --dur-instant:calc(var(--m-instant) * var(--motion-scale));
+  --dur-fast:calc(var(--m-fast) * var(--motion-scale));
+  --dur-standard:calc(var(--m-standard) * var(--motion-scale));
+  --dur-moderate:calc(var(--m-moderate) * var(--motion-scale));
+  --dur-complex:calc(var(--m-complex) * var(--motion-scale));
+  --dur-cinematic:calc(var(--m-cinematic) * var(--motion-scale));
+  --ease-standard:var(--c-standard);--ease-entrance:var(--c-entrance);--ease-exit:var(--c-exit);--ease-emphasized:var(--c-emphasized);
+  --radius:var(--radius-base);
+  --radius-pill:999px;
+  /* nomes antigos, mantidos como apelidos para não quebrar CSS existente */
+  --ground:var(--bg-primary);--surface:var(--bg-secondary);--surface-2:var(--surface-elevated);
+  --ink:var(--text-primary);--ink-2:var(--text-secondary);--muted:var(--text-muted);
+  --accent:var(--accent-primary);--accent-ink:var(--accent-on);--line:var(--border-subtle);
+  --dur-micro:var(--dur-fast);--dur-state:var(--dur-standard);--dur-struct:var(--dur-complex);--dur-story:var(--dur-cinematic);
+  --dur:var(--dur-standard);--ease:var(--ease-standard);--ease-out:var(--ease-entrance);--ease-inout:var(--c-inout);--ease-emph:var(--c-emphasized);
+  --ease-spring:var(--spring-responsive);
+  --scale-press:var(--press);
+}
+}
+
+/* ---------------------------------------------------------------- 3 de componente */
+@layer tok-component{
+:root{
+  --btn-h-xs:28px;--btn-h-sm:36px;--btn-h-md:44px;--btn-h-lg:52px;--btn-h-xl:64px;
+  --btn-px-xs:.625rem;--btn-px-sm:.875rem;--btn-px-md:1.25rem;--btn-px-lg:1.625rem;--btn-px-xl:2.25rem;
+  --btn-fs-xs:.8125rem;--btn-fs-sm:.875rem;--btn-fs-md:.9375rem;--btn-fs-lg:1.0625rem;--btn-fs-xl:1.25rem;
+  --btn-gap:.5rem;
+  --btn-radius:var(--radius);
+  --btn-weight:600;
+  --btn-bg:var(--accent-primary);--btn-fg:var(--accent-on);--btn-bd:transparent;
+  --btn-bg-hover:var(--interactive-hover);--btn-bg-pressed:var(--interactive-pressed);
+  --btn-motion:var(--dur-fast);
+  --btn-ease:var(--ease-standard);
+  --nav-indicator:var(--accent-primary);
+  --card-surface:var(--bg-secondary);--card-border:var(--border-subtle);
+  --input-bg:var(--bg-primary);--input-border:#3A3F41;--input-focus:var(--focus-ring);
+  --modal-surface:var(--bg-secondary);
+  --tooltip-bg:var(--text-primary);--tooltip-fg:var(--bg-primary);
+}
+}
+
+/* ---------------------------------------------------------------- 4 de contexto */
+@layer tok-context{
+/* movimento reduzido: durações a zero, mesma composição */
+@media (prefers-reduced-motion:reduce){:root{--motion-scale:0}}
+/* alto contraste: bordas e textos mais fortes */
+@media (prefers-contrast:more){:root{--border-subtle:#5A6162;--border-strong:#8E938F;--text-muted:#BDC0BC;--input-border:#8E938F}}
+/* toque: todo alvo interativo passa a 44 px */
+@media (pointer:coarse){:root{--btn-h-xs:44px;--btn-h-sm:44px}}
+/* páginas e contextos */
+[data-ctx="case"]{--card-surface:var(--bg-secondary)}
+[data-ctx="lab"]{--card-surface:var(--surface-elevated)}
+[data-ctx="nav"]{--btn-weight:500}
+/* cor de contexto de cada projeto: matiz extraído das próprias telas */
+[data-case]{--case-tint:color-mix(in oklch,oklch(.34 .06 var(--case-h,var(--accent-h))) 55%,var(--bg-primary));--case-ink:oklch(.86 .1 var(--case-h,var(--accent-h)))}
 }

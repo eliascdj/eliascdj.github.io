@@ -22,29 +22,36 @@
 <meta name="twitter:image" content="https://eliascandido.dpdns.org/assets/img/og.jpg">
 <meta name="theme-color" content="#0A0B0C">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/SchibstedGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className="js"</script>
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/components.css">
 
 </head>
 <body data-lang="en" data-page="lab">
 <a class="skip" href="#conteudo">Skip to content</a>
 <header class="top">
  <nav class="wrap bar" aria-label="Main">
-  <a class="brand" href="/en/" aria-label="Elias Cândido, home">Elias Cândido</a>
+  <a class="brand" href="/en/" aria-label="Elias Cândido, home"><svg class="brand-mark" viewBox="18 6 448 304" fill="currentColor" aria-hidden="true" focusable="false"><path d="M105 12H245L208 78H55Z"/><path d="M70 120H222V185H25Z"/><path d="M25 228H195L240 303H70Z"/><path d="M460 12H335C255 12 216 75 216 158C216 240 255 303 335 303H425L460 238H348C305 238 293 205 293 158C293 111 305 78 348 78H425Z"/></svg><span>Elias Cândido</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-  <div class="menu" id="menu">
-   <ul>
+  <div class="menu" id="menu" data-ctx="nav">
+   <ul data-nav>
     <li><a href="/en/#projetos">Work</a></li>
     <li><a href="/en/#como">How I work</a></li>
     <li><a href="/en/#ia">AI</a></li>
     <li><a href="/en/lab.html" aria-current="page">Lab</a></li>
+    <li><a href="/en/design-system.html">System</a></li>
     <li><a href="/en/about.html">About</a></li>
+    <li class="nav-ind" aria-hidden="true"></li>
    </ul>
-   <a class="lang" href="/lab.html" hreflang="pt-BR" lang="pt-BR" data-evt="language_change" aria-label="Switch to Portuguese">PT</a>
-   <a class="btn" href="mailto:eliasuxre@gmail.com" data-evt="contact_click" data-evt-where="header">Get in touch</a>
+   <button class="btn btn--tertiary btn--sm cmdk-open" type="button" data-cmdk-open aria-haspopup="dialog"><span class="ico ico--search" aria-hidden="true"></span>Search<kbd aria-hidden="true">Ctrl K</kbd></button>
+   <a class="btn btn--outline btn--sm lang" href="/lab.html" hreflang="pt-BR" lang="pt-BR" data-evt="language_change" aria-label="Switch to Portuguese">PT</a>
+   <a class="btn btn--primary btn--sm" href="mailto:eliasuxre@gmail.com" data-evt="contact_click" data-evt-where="header">Get in touch</a>
   </div>
  </nav>
 </header>
@@ -79,9 +86,9 @@
    <p class="lede">Write with the context and the timeline. I reply by e-mail or on LinkedIn.</p>
   </div>
   <div class="contact-actions">
-   <a class="btn big" href="mailto:eliasuxre@gmail.com?subject=Conversation%20about%20an%20opportunity" data-evt="contact_click" data-evt-where="footer">eliasuxre@gmail.com</a>
-   <button class="btn ghost" type="button" data-copy="eliasuxre@gmail.com" data-done="Copied">Copy e-mail</button>
-   <a class="link" href="https://www.linkedin.com/in/eliascandido" rel="noopener" target="_blank" data-evt="linkedin_click">LinkedIn<span class="sr"> (opens in a new tab)</span></a>
+   <a class="btn btn--primary btn--lg" href="mailto:eliasuxre@gmail.com?subject=Conversation%20about%20an%20opportunity" data-evt="contact_click" data-evt-where="footer">eliasuxre@gmail.com<span class="ico ico--arrow" aria-hidden="true"></span></a>
+   <button class="btn btn--outline btn--md" type="button" data-copy="eliasuxre@gmail.com" data-done="Copied"><span class="ico ico--copy" aria-hidden="true"></span><span data-label>Copy e-mail</span></button>
+   <a class="btn btn--text" href="https://www.linkedin.com/in/eliascandido" rel="noopener" target="_blank" data-evt="linkedin_click">LinkedIn<span class="ico ico--arrow-ur" aria-hidden="true"></span><span class="sr"> (opens in a new tab)</span></a>
   </div>
  </div>
 </section>
@@ -92,6 +99,9 @@
  </div>
 </footer>
 <dialog id="lb" aria-label="Image viewer"><div class="lb-bar"><span id="lb-cap"></span><div><button type="button" id="lb-prev" aria-label="Previous">←</button><button type="button" id="lb-next" aria-label="Next">→</button><button type="button" id="lb-x" aria-label="Close">×</button></div></div><img id="lb-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></dialog>
+<dialog id="cmdk" class="cmdk" aria-label="Search and shortcuts"><div class="cmdk-box"><div class="cmdk-field"><span class="ico ico--search" aria-hidden="true"></span><input id="cmdk-q" type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" aria-label="Search pages, work and actions" autocomplete="off" spellcheck="false"></div><div class="cmdk-list" id="cmdk-list" role="listbox"></div><p class="cmdk-help"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></p><div class="sr" id="cmdk-status" role="status" aria-live="polite"></div></div></dialog>
+<script type="application/json" id="cmdk-data">{"items": [{"g": "Pages", "t": "Home", "h": "/en/", "k": "home inicio", "a": null}, {"g": "Pages", "t": "Work", "h": "/en/#projetos", "k": "projects work cases", "a": null}, {"g": "Pages", "t": "From insight to software", "h": "/en/#sistema", "k": "system insight research strategy design engineering ai", "a": null}, {"g": "Pages", "t": "Anatomy of a decision", "h": "/en/#como", "k": "anatomy decision evidence", "a": null}, {"g": "Pages", "t": "How I use AI", "h": "/en/#ia", "k": "ai ia claude", "a": null}, {"g": "Pages", "t": "Lab", "h": "/en/lab.html", "k": "lab tools", "a": null}, {"g": "Pages", "t": "Live Design System", "h": "/en/design-system.html", "k": "design system tokens buttons motion components", "a": null}, {"g": "Pages", "t": "About and career", "h": "/en/about.html", "k": "about sobre career experience", "a": null}, {"g": "Projects", "t": "FiscalizaSP", "h": "/en/work/fiscaliza-sp.html", "k": "Mobile app · GovTech Senior UX/UI Designer 2024", "a": null}, {"g": "Projects", "t": "SIPLAC", "h": "/en/work/siplac.html", "k": "Web system · GovTech Data Analyst and Senior UX/UI Designer 2025", "a": null}, {"g": "Projects", "t": "AppAnjo", "h": "/en/work/app-anjo.html", "k": "Mobile app · Health Product Designer (freelance) 2021", "a": null}, {"g": "Projects", "t": "SitelPass", "h": "/en/work/sitelpass.html", "k": "Mobile app · Events and biometrics Senior UX/UI Designer 2024", "a": null}, {"g": "Projects", "t": "SitelAccess", "h": "/en/work/sitelaccess.html", "k": "Web platform · Access control Senior UX/UI Designer 2024", "a": null}, {"g": "Projects", "t": "Sicoob VGBL", "h": "/en/work/sicoob-vgbl.html", "k": "Android app · Fintech UX/UI Designer 2021", "a": null}, {"g": "Projects", "t": "Site dos Correios", "h": "/en/work/correios.html", "k": "Web · Conceptual project Research and design 2022", "a": null}, {"g": "Projects", "t": "Personas no Grupo Primo", "h": "/en/work/personas-grupo-primo.html", "k": "UX Research · Fintech Mid-level UX Researcher 2022", "a": null}, {"g": "Tools", "t": "Heuristic auditor", "h": "/en/lab.html#auditor", "k": "nielsen heuristics audit", "a": null}, {"g": "Tools", "t": "Contrast checker", "h": "/en/#lab", "k": "wcag contrast", "a": null}, {"g": "Tools", "t": "Token editor", "h": "/en/design-system.html#editor", "k": "tokens hue radius motion", "a": null}, {"g": "Actions", "t": "Copy e-mail", "h": null, "k": "email contact copy", "a": {"copy": "eliasuxre@gmail.com"}}, {"g": "Actions", "t": "Send e-mail", "h": "mailto:eliasuxre@gmail.com", "k": "email contact mail", "a": null}, {"g": "Actions", "t": "Open LinkedIn", "h": "https://www.linkedin.com/in/eliascandido", "k": "linkedin", "a": {"ext": 1}}, {"g": "Actions", "t": "Switch language (PT)", "h": null, "k": "language idioma english portugues", "a": {"lang": 1}}], "ph": "Search pages, work and actions", "none": "Nothing found", "done": "E-mail copied", "n": "{n} results"}</script>
 <script src="/assets/js/main.js" defer></script>
+
 </body>
 </html>

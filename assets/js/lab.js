@@ -28,11 +28,11 @@ function renderAuditor(){
       html+='<div class="issue"><div><label for="t'+ii+'">'+T("Problema observado","Observed issue")+'</label><textarea id="t'+ii+'" data-i="'+ii+'" data-f="text">'+esc(is.text)+'</textarea></div>'+
       '<div><label for="r'+ii+'">'+T("Recomendação","Recommendation")+'</label><textarea id="r'+ii+'" data-i="'+ii+'" data-f="rec">'+esc(is.rec||"")+'</textarea></div>'+
       '<div><label for="s'+ii+'">'+T("Severidade","Severity")+'</label><select id="s'+ii+'" data-i="'+ii+'" data-f="sev">'+data.sev.map(function(s,k){return '<option value="'+k+'"'+(k===is.sev?" selected":"")+'>'+esc(s)+'</option>'}).join("")+'</select></div>'+
-      '<button class="btn ghost" type="button" data-del="'+ii+'" aria-label="'+T("Remover este problema","Remove this issue")+'">'+T("Remover","Remove")+'</button></div>'});
-    html+='<button class="btn ghost" type="button" data-add="'+hi+'">'+T("Adicionar problema","Add issue")+'</button></section>'});
+      '<button class="btn btn--destructive btn--sm" type="button" data-del="'+ii+'" aria-label="'+T("Remover este problema","Remove this issue")+'">'+T("Remover","Remove")+'</button></div>'});
+    html+='<button class="btn btn--secondary btn--md" type="button" data-add="'+hi+'">'+T("Adicionar problema","Add issue")+'</button></section>'});
   html+='</div><div class="out" aria-live="polite"><div class="summary">';
   var c=sevCount();data.sev.forEach(function(s,k){html+='<div><b>'+c[k]+'</b><span>'+esc(s)+'</span></div>'});
-  html+='</div><div class="actions"><button class="btn" type="button" id="aud-copy">'+T("Copiar relatório (Markdown)","Copy report (Markdown)")+'</button><button class="btn ghost" type="button" id="aud-dl">'+T("Baixar .md","Download .md")+'</button><button class="btn ghost" type="button" id="aud-clear">'+T("Limpar tudo","Clear all")+'</button></div><p class="hint">'+T("Os dados ficam só neste navegador (localStorage). Nada é enviado.","Data stays in this browser only (localStorage). Nothing is sent.")+'</p></div>';
+  html+='</div><div class="actions"><button class="btn btn--primary btn--md" type="button" id="aud-copy">'+T("Copiar relatório (Markdown)","Copy report (Markdown)")+'</button><button class="btn btn--secondary btn--md" type="button" id="aud-dl">'+T("Baixar .md","Download .md")+'</button><button class="btn btn--destructive btn--md" type="button" id="aud-clear">'+T("Limpar tudo","Clear all")+'</button></div><p class="hint">'+T("Os dados ficam só neste navegador (localStorage). Nada é enviado.","Data stays in this browser only (localStorage). Nothing is sent.")+'</p></div>';
   var keep=document.activeElement&&document.activeElement.id;
   root.innerHTML=html;if(keep){var k=document.getElementById(keep);if(k){k.focus();if(k.setSelectionRange&&k.value!==undefined){try{k.setSelectionRange(k.value.length,k.value.length)}catch(e){}}}}
 }
@@ -45,7 +45,7 @@ root.addEventListener("change",function(e){var t=e.target;if(t.id==="aud-set"){S
 root.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
   if(b.hasAttribute("data-add")){S.issues.push({set:S.set,h:+b.getAttribute("data-add"),text:"",rec:"",sev:2});save();renderAuditor();var ta=root.querySelectorAll("textarea");var last=null;ta.forEach(function(x){if(x.getAttribute("data-i")==String(S.issues.length-1))last=x});if(last)last.focus();track("auditor",{action:"add"})}
   else if(b.hasAttribute("data-del")){var ix=+b.getAttribute("data-del");S.issues.splice(ix,1);save();renderAuditor()}
-  else if(b.id==="aud-copy"){var m=md();(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(function(){b.textContent=T("Copiado","Copied")},function(){window.prompt("Markdown",m)});track("auditor",{action:"copy"})}
+  else if(b.id==="aud-copy"){var m=md();(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(function(){var o=b.textContent;b.textContent=T("Copiado","Copied");b.setAttribute("data-state","success");setTimeout(function(){b.textContent=o;b.removeAttribute("data-state")},1800)},function(){window.prompt("Markdown",m)});track("auditor",{action:"copy"})}
   else if(b.id==="aud-dl"){var blob=new Blob([md()],{type:"text/markdown"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="auditoria-heuristica.md";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},500);track("auditor",{action:"download"})}
   else if(b.id==="aud-clear"){if(confirm(T("Apagar todos os problemas e o nome do produto?","Delete all issues and the product name?"))){S={product:"",set:"nielsen",issues:[]};save();renderAuditor()}}});
 renderAuditor();

@@ -22,49 +22,57 @@
 <meta name="twitter:image" content="https://eliascandido.dpdns.org/assets/img/og.jpg">
 <meta name="theme-color" content="#0A0B0C">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/SchibstedGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className="js"</script>
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/components.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://eliascandido.dpdns.org/#elias", "name": "Elias Cândido", "jobTitle": "Senior Product Designer", "url": "https://eliascandido.dpdns.org", "sameAs": ["https://www.linkedin.com/in/eliascandido"], "address": {"@type": "PostalAddress", "addressLocality": "Brasília", "addressCountry": "BR"}, "knowsAbout": ["Product Design", "UX Research", "Design Systems", "Product Discovery", "Accessibility", "AI applied to product"], "knowsLanguage": ["pt-BR", "en"]}, {"@type": "WebSite", "name": "Elias Cândido", "url": "https://eliascandido.dpdns.org", "inLanguage": ["pt-BR", "en"]}]}</script>
 </head>
 <body data-lang="pt" data-page="home">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="top">
  <nav class="wrap bar" aria-label="Principal">
-  <a class="brand" href="/" aria-label="Elias Cândido, início">Elias Cândido</a>
+  <a class="brand" href="/" aria-label="Elias Cândido, início"><svg class="brand-mark" viewBox="18 6 448 304" fill="currentColor" aria-hidden="true" focusable="false"><path d="M105 12H245L208 78H55Z"/><path d="M70 120H222V185H25Z"/><path d="M25 228H195L240 303H70Z"/><path d="M460 12H335C255 12 216 75 216 158C216 240 255 303 335 303H425L460 238H348C305 238 293 205 293 158C293 111 305 78 348 78H425Z"/></svg><span>Elias Cândido</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-  <div class="menu" id="menu">
-   <ul>
+  <div class="menu" id="menu" data-ctx="nav">
+   <ul data-nav>
     <li><a href="/#projetos">Projetos</a></li>
     <li><a href="/#como">Como trabalho</a></li>
     <li><a href="/#ia">IA</a></li>
     <li><a href="/lab.html">Lab</a></li>
+    <li><a href="/design-system.html">Sistema</a></li>
     <li><a href="/sobre.html">Sobre</a></li>
+    <li class="nav-ind" aria-hidden="true"></li>
    </ul>
-   <a class="lang" href="/en/" hreflang="en" lang="en" data-evt="language_change" aria-label="Mudar para inglês">EN</a>
-   <a class="btn" href="mailto:eliasuxre@gmail.com" data-evt="contact_click" data-evt-where="header">Falar com Elias</a>
+   <button class="btn btn--tertiary btn--sm cmdk-open" type="button" data-cmdk-open aria-haspopup="dialog"><span class="ico ico--search" aria-hidden="true"></span>Buscar<kbd aria-hidden="true">Ctrl K</kbd></button>
+   <a class="btn btn--outline btn--sm lang" href="/en/" hreflang="en" lang="en" data-evt="language_change" aria-label="Mudar para inglês">EN</a>
+   <a class="btn btn--primary btn--sm" href="mailto:eliasuxre@gmail.com" data-evt="contact_click" data-evt-where="header">Falar com Elias</a>
   </div>
  </nav>
 </header>
 
 <main id="conteudo">
-<section class="hero" aria-labelledby="h1">
- <div class="wrap hero-grid">
-  <div class="hero-text">
-   <h1 id="h1" class="display">Pesquiso, desenho e levo até o código.</h1>
-   <p class="lede">Sou Elias Cândido, Senior Product Designer em Brasília. Investigo problemas complexos em GovTech, fintech, saúde e sistemas corporativos, estruturo a decisão de produto e entrego Design Systems que a engenharia consegue usar. Uso IA no processo, com revisão humana em cada etapa.</p>
+<link rel="preload" href="/assets/img/elias-portrait.webp" as="image" fetchpriority="high">
+<section class="hero2" aria-labelledby="h1">
+ <div class="wrap hero2-grid">
+  <h1 id="h1" class="hero2-name"><span class="hn-w hn-a"><span class="hn">Elias</span></span> <span class="hn-w hn-b"><span class="hn">Cândido</span></span><span class="sr">, Senior Product Designer</span></h1>
+  <figure class="hero2-figure"><img src="/assets/img/elias-portrait.webp" alt="Elias Cândido sorrindo, de blazer caramelo, com um tablet nas mãos" width="640" height="960" fetchpriority="high"></figure>
+  <div class="hero2-body">
+   <p class="hero2-claim">Pesquiso, desenho e levo até o código.</p>
+   <p class="hero2-lede">Senior Product Designer em Brasília. Investigo problemas complexos em GovTech, fintech, saúde e sistemas corporativos e entrego Design Systems que a engenharia consegue usar.</p>
+   <ul class="hero2-disc" aria-label="Áreas de atuação"><li>Pesquisa</li><li>Estratégia</li><li>Design Engineering</li><li>IA</li></ul>
    <div class="actions">
-    <a class="btn big" href="#projetos">Ver projetos</a>
-    <a class="btn ghost big" href="mailto:eliasuxre@gmail.com" data-evt="contact_click" data-evt-where="hero">Falar com Elias</a>
-    <a class="link" href="https://www.linkedin.com/in/eliascandido" rel="noopener" target="_blank" data-evt="linkedin_click">LinkedIn<span class="sr"> (abre em nova aba)</span></a>
+    <a class="btn btn--featured btn--lg" href="#projetos">Ver projetos<span class="ico ico--arrow" aria-hidden="true"></span></a>
+    <a class="btn btn--text" href="https://www.linkedin.com/in/eliascandido" rel="noopener" target="_blank" data-evt="linkedin_click">LinkedIn<span class="ico ico--arrow-ur" aria-hidden="true"></span><span class="sr"> (abre em nova aba)</span></a>
    </div>
   </div>
-  <figure class="portrait"><img src="/assets/img/elias-portrait.webp" alt="Elias Cândido sorrindo, de blazer caramelo, com um tablet nas mãos" width="640" height="960" fetchpriority="high"></figure>
+  <details class="hero2-facts ficha-d"><summary class="btn btn--tertiary btn--sm">Ficha rápida<span class="ico ico--chevron" aria-hidden="true"></span></summary><dl class="ficha" aria-label="Ficha rápida"><div><dt>Cargo atual</dt><dd>Senior Product Designer, Accelera Technologies (desde ago/2026)</dd></div><div><dt>Experiência</dt><dd>Mais de 6 anos em UX/UI, pesquisa e Design Systems</dd></div><div><dt>Setores</dt><dd>GovTech, fintech, bancário, saúde, educação, eventos e sistemas corporativos</dd></div><div><dt>Especialidades</dt><dd>Product Discovery, UX Research, Design Systems, prototipação, front-end e acessibilidade</dd></div><div><dt>Ferramentas</dt><dd>Figma, HTML/CSS/JS, Power BI, Claude e Figma Make</dd></div><div><dt>Idiomas</dt><dd>Português nativo, inglês profissional</dd></div><div><dt>Formação</dt><dd>Tecnólogo e pós em Inteligência Artificial, Gran Faculdade (em andamento)</dd></div><div><dt>Contato</dt><dd>eliasuxre@gmail.com · LinkedIn</dd></div></dl></details>
  </div>
- <div class="wrap"><ol class="trace" aria-label="Como eu trabalho, em três verbos"><li><h2 class="tv">Pesquiso</h2><p>Pesquisa e personas, com o que é evidência separado do que é interpretação.</p><a class="link" href="/work/personas-grupo-primo.html">Ver Personas no Grupo Primo →</a></li><li><h2 class="tv">Desenho</h2><p>Fluxos, telas e Design Systems para campo, governo e finanças.</p><a class="link" href="/work/fiscaliza-sp.html">Ver FiscalizaSP →</a></li><li><h2 class="tv">Levo até o código</h2><p>Este site, os tokens e o Lab são HTML, CSS e JS escritos por mim.</p><a class="link" href="/lab.html">Abrir o Lab →</a></li></ol></div>
- <div class="wrap"><dl class="ficha" aria-label="Ficha rápida"><div><dt>Cargo atual</dt><dd>Senior Product Designer, Accelera Technologies (desde ago/2026)</dd></div><div><dt>Experiência</dt><dd>Mais de 6 anos em UX/UI, pesquisa e Design Systems</dd></div><div><dt>Setores</dt><dd>GovTech, fintech, bancário, saúde, educação, eventos e sistemas corporativos</dd></div><div><dt>Especialidades</dt><dd>Product Discovery, UX Research, Design Systems, prototipação, front-end e acessibilidade</dd></div><div><dt>Ferramentas</dt><dd>Figma, HTML/CSS/JS, Power BI, Claude e Figma Make</dd></div><div><dt>Idiomas</dt><dd>Português nativo, inglês profissional</dd></div><div><dt>Formação</dt><dd>Tecnólogo e pós em Inteligência Artificial, Gran Faculdade (em andamento)</dd></div><div><dt>Contato</dt><dd>eliasuxre@gmail.com · LinkedIn</dd></div></dl></div>
 </section>
 
 <section class="ctxline" aria-label="Contextos de trabalho"><div class="wrap"><p><span>Contextos e clientes dos projetos</span> Governo de Pernambuco · IPEM-SP · CET-SP · Banco do Nordeste · Sicoob · Indra · Grupo Primo · O Novo Mercado</p></div></section>
@@ -72,48 +80,8 @@
 <section class="sec" id="projetos" aria-labelledby="p-h">
  <div class="wrap">
   <div class="sec-head"><h2 id="p-h" class="h2">Projetos que mostram como eu penso.</h2>
-  <p class="lede">Cada estudo de caso separa o que foi feito, o que foi entregue e o que não tem comprovação. Sem métrica inventada.</p></div>
-  <article class="feat ">
- <a class="feat-media phones" href="/work/fiscaliza-sp.html" tabindex="-1" aria-hidden="true"><img class="ph" src="/assets/img/work/fiscaliza-complete/jornada-004.webp" alt="" width="414" height="736" loading="lazy" decoding="async"><img class="ph" src="/assets/img/work/fiscaliza-complete/jornada-020.webp" alt="" width="393" height="852" loading="lazy" decoding="async"><img class="ph" src="/assets/img/work/fiscaliza-complete/jornada-015.webp" alt="" width="786" height="1704" loading="lazy" decoding="async"></a>
- <div class="feat-text">
-  <p class="kind">App mobile · GovTech · 2024</p>
-  <p class="cmeta">Designer UX/UI Sênior · 3 min de leitura</p>
-  <h3 class="h3"><a href="/work/fiscaliza-sp.html" data-evt="case_open" data-evt-case="fiscaliza-sp">FiscalizaSP</a></h3>
-  <p>Uma operação regulatória em campo virou uma jornada contínua: acesso, missões, captura de evidências, revisão e histórico.</p>
-  <p class="shows"><b>O que demonstra:</b> Design mobile para operação em campo, captura de evidências, estados e exceções</p>
-  <a class="link" href="/work/fiscaliza-sp.html">Abrir o estudo de caso →</a>
- </div>
-</article><article class="feat rev">
- <a class="feat-media diagram" href="/work/siplac.html" tabindex="-1" aria-hidden="true"><ol class="journey" aria-label="Diagrama: jornada em 12 etapas"><li><span class="sr">Etapa </span>1</li><li><span class="sr">Etapa </span>2</li><li><span class="sr">Etapa </span>3</li><li><span class="sr">Etapa </span>4</li><li><span class="sr">Etapa </span>5</li><li><span class="sr">Etapa </span>6</li><li><span class="sr">Etapa </span>7</li><li><span class="sr">Etapa </span>8</li><li><span class="sr">Etapa </span>9</li><li><span class="sr">Etapa </span>10</li><li><span class="sr">Etapa </span>11</li><li><span class="sr">Etapa </span>12</li></ol></a>
- <div class="feat-text">
-  <p class="kind">Sistema web · GovTech · 2025</p>
-  <p class="cmeta">Analista de Dados e Designer UX/UI Sênior · 3 min de leitura</p>
-  <h3 class="h3"><a href="/work/siplac.html" data-evt="case_open" data-evt-case="siplac">SIPLAC</a></h3>
-  <p>Um processo burocrático de contratação pública virou uma jornada guiada, com validações e documento em tempo real.</p>
-  <p class="shows"><b>O que demonstra:</b> Pensamento sistêmico: simplificar processo regulado sem eliminar requisito</p>
-  <a class="link" href="/work/siplac.html">Abrir o estudo de caso →</a>
- </div>
-</article><article class="feat ">
- <a class="feat-media phones" href="/work/app-anjo.html" tabindex="-1" aria-hidden="true"><img class="ph" src="/assets/img/work/appanjo-onboarding.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><img class="ph" src="/assets/img/work/appanjo-home.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><img class="ph" src="/assets/img/work/appanjo-goals.webp" alt="" width="360" height="640" loading="lazy" decoding="async"></a>
- <div class="feat-text">
-  <p class="kind">App mobile · Saúde · 2021</p>
-  <p class="cmeta">Product Designer (freelance) · 3 min de leitura</p>
-  <h3 class="h3"><a href="/work/app-anjo.html" data-evt="case_open" data-evt-case="app-anjo">AppAnjo</a></h3>
-  <p>Objetivos, alimentação, exercícios, saúde mental e recompensas organizados em jornadas que fazem sentido.</p>
-  <p class="shows"><b>O que demonstra:</b> Arquitetura de produto extenso, onboarding, personalização e responsabilidade em saúde</p>
-  <a class="link" href="/work/app-anjo.html">Abrir o estudo de caso →</a>
- </div>
-</article><article class="feat rev">
- <a class="feat-media diagram" href="/work/personas-grupo-primo.html" tabindex="-1" aria-hidden="true"><div class="pep" aria-hidden="true"><span>Evidência</span><span>Padrão</span><span>Decisão</span></div></a>
- <div class="feat-text">
-  <p class="kind">UX Research · Fintech · 2022</p>
-  <p class="cmeta">UX Researcher Pleno · 2 min de leitura</p>
-  <h3 class="h3"><a href="/work/personas-grupo-primo.html" data-evt="case_open" data-evt-case="personas-grupo-primo">Personas no Grupo Primo</a></h3>
-  <p>Personas que se tornaram referência para decisões de produto, conteúdo e negócio.</p>
-  <p class="shows"><b>O que demonstra:</b> Rigor de pesquisa: etnografia, análise de sentimento, síntese e decisão</p>
-  <a class="link" href="/work/personas-grupo-primo.html">Abrir o estudo de caso →</a>
- </div>
-</article>
+  <p class="lede">Cada case separa o que foi feito do que não tem comprovação.</p></div>
+  <article class="pc pc--phones" data-case="fiscaliza-sp" style="--case-h:262"><div class="stage"><img src="/assets/img/work/fiscaliza-complete/jornada-004.webp" alt="" width="414" height="736" loading="lazy" decoding="async"><img src="/assets/img/work/fiscaliza-complete/jornada-020.webp" alt="" width="393" height="852" loading="lazy" decoding="async"><img src="/assets/img/work/fiscaliza-complete/jornada-015.webp" alt="" width="786" height="1704" loading="lazy" decoding="async"></div><div class="pc-row"><div class="pc-head"><p class="pc-meta"><b>App mobile · GovTech</b> · 2024 · Designer UX/UI Sênior · 3 min de leitura</p><h3 class="pc-title"><a href="/work/fiscaliza-sp.html" data-evt="case_open" data-evt-case="fiscaliza-sp">FiscalizaSP</a></h3></div><div class="pc-text"><p class="pc-sum">Uma operação regulatória em campo virou uma jornada contínua: acesso, missões, captura de evidências, revisão e histórico.</p><p class="pc-demo"><b>O que demonstra:</b> Design mobile para operação em campo, captura de evidências, estados e exceções</p><span class="btn btn--text pc-cta" aria-hidden="true">Abrir o estudo de caso<span class="ico ico--arrow" aria-hidden="true"></span></span></div></div></article><article class="pc pc--layers" data-case="siplac" style="--case-h:267"><div class="pc-text"><p class="pc-meta"><b>Sistema web · GovTech</b> · 2025 · Analista de Dados e Designer UX/UI Sênior · 3 min de leitura</p><h3 class="pc-title"><a href="/work/siplac.html" data-evt="case_open" data-evt-case="siplac">SIPLAC</a></h3><p class="pc-sum">Um processo burocrático de contratação pública virou uma jornada guiada, com validações e documento em tempo real.</p><p class="pc-demo"><b>O que demonstra:</b> Pensamento sistêmico: simplificar processo regulado sem eliminar requisito</p><span class="btn btn--text pc-cta" aria-hidden="true">Abrir o estudo de caso<span class="ico ico--arrow" aria-hidden="true"></span></span></div><div class="stage" aria-hidden="true"><img class="win" src="/assets/img/work/siplac/siplac-formulario.webp" alt="" width="1440" height="1660" loading="lazy" decoding="async"><img class="win" src="/assets/img/work/siplac/siplac-tabela.webp" alt="" width="1440" height="1742" loading="lazy" decoding="async"><img class="win" src="/assets/img/work/siplac/siplac-adicionar-item.webp" alt="" width="1440" height="1024" loading="lazy" decoding="async"></div></article><article class="pc pc--strip" data-case="app-anjo" style="--case-h:27"><div class="pc-top"><div class="pc-head"><p class="pc-meta"><b>App mobile · Saúde</b> · 2021 · Product Designer (freelance) · 3 min de leitura</p><h3 class="pc-title">AppAnjo</h3></div><div class="pc-text"><p class="pc-sum">Objetivos, alimentação, exercícios, saúde mental e recompensas organizados em jornadas que fazem sentido.</p><p class="pc-demo"><b>O que demonstra:</b> Arquitetura de produto extenso, onboarding, personalização e responsabilidade em saúde</p><a class="btn btn--text" href="/work/app-anjo.html">Abrir o estudo de caso<span class="ico ico--arrow" aria-hidden="true"></span></a></div></div><div class="stage"><div class="strip" tabindex="0" role="region" aria-label="Telas do AppAnjo, role para o lado"><img src="/assets/img/work/appanjo-onboarding.webp" alt="AppAnjo: Onboarding" width="360" height="640" loading="lazy" decoding="async"><img src="/assets/img/work/appanjo-home.webp" alt="AppAnjo: Início" width="360" height="640" loading="lazy" decoding="async"><img src="/assets/img/work/appanjo-goals.webp" alt="AppAnjo: Metas" width="360" height="640" loading="lazy" decoding="async"><img src="/assets/img/work/appanjo-imc.webp" alt="AppAnjo: IMC" width="360" height="640" loading="lazy" decoding="async"><img src="/assets/img/work/appanjo-food.webp" alt="AppAnjo: Alimentação" width="360" height="640" loading="lazy" decoding="async"><img src="/assets/img/work/appanjo-points.webp" alt="AppAnjo: Pontos" width="360" height="640" loading="lazy" decoding="async"></div></div></article><article class="pc pc--type" data-case="personas-grupo-primo"><div class="stage" aria-hidden="true"><span>Evidência</span><span>Padrão</span><span>Decisão</span></div><div class="pc-text"><p class="pc-meta"><b>UX Research · Fintech</b> · 2022 · UX Researcher Pleno · 2 min de leitura</p><h3 class="pc-title"><a href="/work/personas-grupo-primo.html" data-evt="case_open" data-evt-case="personas-grupo-primo">Personas no Grupo Primo</a></h3><p class="pc-sum">Personas que se tornaram referência para decisões de produto, conteúdo e negócio.</p><p class="pc-demo"><b>O que demonstra:</b> Rigor de pesquisa: etnografia, análise de sentimento, síntese e decisão</p><span class="btn btn--text pc-cta" aria-hidden="true">Abrir o estudo de caso<span class="ico ico--arrow" aria-hidden="true"></span></span></div></article>
   <h3 class="h4 more" id="indice">Índice de projetos</h3>
   <ul class="rows" aria-labelledby="indice"><li><a class="row" href="/work/fiscaliza-sp.html" data-evt="case_open" data-evt-case="fiscaliza-sp">
  <span class="row-t">FiscalizaSP</span>
@@ -167,6 +135,57 @@
  </div>
 </section>
 
+<section class="sec rail" id="sistema" aria-labelledby="rail-h" data-rail>
+ <div class="wrap">
+  <div class="rail-head"><h2 id="rail-h" class="h2">Do insight ao software.</h2>
+  <p class="lede">Seis etapas, cada uma com uma evidência que você pode abrir. O nível de cada competência está declarado.</p></div>
+  <div class="rail-tabs" role="tablist" aria-label="Etapas do insight ao software"><button class="rail-tab" role="tab" id="rt-0" aria-controls="rp-0" aria-selected="true" tabindex="0" type="button"><span class="dot"><i></i></span><span>Insight humano</span></button><button class="rail-tab" role="tab" id="rt-1" aria-controls="rp-1" aria-selected="false" tabindex="-1" type="button"><span class="dot"><i></i></span><span>Pesquisa</span></button><button class="rail-tab" role="tab" id="rt-2" aria-controls="rp-2" aria-selected="false" tabindex="-1" type="button"><span class="dot"><i></i></span><span>Estratégia</span></button><button class="rail-tab" role="tab" id="rt-3" aria-controls="rp-3" aria-selected="false" tabindex="-1" type="button"><span class="dot"><i></i></span><span>Design</span></button><button class="rail-tab" role="tab" id="rt-4" aria-controls="rp-4" aria-selected="false" tabindex="-1" type="button"><span class="dot"><i></i></span><span>Engenharia</span></button><button class="rail-tab" role="tab" id="rt-5" aria-controls="rp-5" aria-selected="false" tabindex="-1" type="button"><span class="dot"><i></i></span><span>IA</span></button></div>
+  <div class="rail-panel" role="tabpanel" id="rp-0" aria-labelledby="rt-0"><div class="rail-copy"><h3>Insight humano</h3><p>Começo pelo problema de quem usa, não pela ferramenta.</p><p class="rail-level">Experiência comprovada</p><div class="rail-links"><a class="link" href="/work/fiscaliza-sp.html">Abrir FiscalizaSP<span class="ico ico--arrow" aria-hidden="true"></span></a></div></div><div class="rail-art"><figure class="q"><blockquote><p>Agentes registram em campo, com luz externa e pressa. O desafio: deixar claro o que fotografar (etiqueta, embalagem ou produto).</p></blockquote><figcaption>Evidência documentada no case FiscalizaSP</figcaption></figure></div></div><div class="rail-panel" role="tabpanel" id="rp-1" aria-labelledby="rt-1" hidden><div class="rail-copy"><h3>Pesquisa</h3><p>Separo o que está documentado do que eu interpreto e do que decido.</p><p class="rail-level">Experiência comprovada</p><div class="rail-links"><a class="link" href="/work/personas-grupo-primo.html">Abrir Personas no Grupo Primo<span class="ico ico--arrow" aria-hidden="true"></span></a><a class="link" href="/#como">Anatomia de uma decisão<span class="ico ico--arrow" aria-hidden="true"></span></a></div></div><div class="rail-art"><div class="pep" aria-hidden="true"><span>Evidência</span><span>Padrão</span><span>Decisão</span></div></div></div><div class="rail-panel" role="tabpanel" id="rp-2" aria-labelledby="rt-2" hidden><div class="rail-copy"><h3>Estratégia</h3><p>Simplifico processo regulado sem eliminar requisito.</p><p class="rail-level">Experiência comprovada</p><div class="rail-links"><a class="link" href="/work/siplac.html">Abrir SIPLAC<span class="ico ico--arrow" aria-hidden="true"></span></a></div></div><div class="rail-art"><ol class="journey big" aria-label="Diagrama: jornada guiada em 12 etapas do SIPLAC"><li><span class="sr">Etapa </span>1</li><li><span class="sr">Etapa </span>2</li><li><span class="sr">Etapa </span>3</li><li><span class="sr">Etapa </span>4</li><li><span class="sr">Etapa </span>5</li><li><span class="sr">Etapa </span>6</li><li><span class="sr">Etapa </span>7</li><li><span class="sr">Etapa </span>8</li><li><span class="sr">Etapa </span>9</li><li><span class="sr">Etapa </span>10</li><li><span class="sr">Etapa </span>11</li><li><span class="sr">Etapa </span>12</li></ol></div></div><div class="rail-panel" role="tabpanel" id="rp-3" aria-labelledby="rt-3" hidden><div class="rail-copy"><h3>Design</h3><p>Jornadas, telas e Design Systems que a engenharia consegue usar.</p><p class="rail-level">Experiência comprovada</p><div class="rail-links"><a class="link" href="/work/fiscaliza-sp.html">Abrir FiscalizaSP<span class="ico ico--arrow" aria-hidden="true"></span></a><a class="link" href="/design-system.html">Design System vivo<span class="ico ico--arrow" aria-hidden="true"></span></a></div></div><div class="rail-art"><div class="shots"><img src="/assets/img/work/fiscaliza-complete/jornada-004.webp" alt="Tela de acesso do FiscalizaSP" width="414" height="736" loading="lazy" decoding="async"><img src="/assets/img/work/fiscaliza-complete/jornada-020.webp" alt="Tela de câmera guiada do FiscalizaSP" width="393" height="852" loading="lazy" decoding="async"></div></div></div><div class="rail-panel" role="tabpanel" id="rp-4" aria-labelledby="rt-4" hidden><div class="rail-copy"><h3>Engenharia</h3><p>Este site, os tokens e o Lab são HTML, CSS e JS escritos por mim.</p><p class="rail-level">Conhecimento técnico aplicado</p><div class="rail-links"><a class="link" href="/design-system.html">Design System vivo<span class="ico ico--arrow" aria-hidden="true"></span></a><a class="link" href="/lab.html">Abrir o Lab<span class="ico ico--arrow" aria-hidden="true"></span></a></div></div><div class="rail-art"><pre tabindex="0"><code>@layer tok-semantic { :root {
+  --bg-primary:var(--p-n-0);
+  --bg-secondary:var(--p-n-1);
+  --surface-elevated:var(--p-n-2);
+  --surface-interactive:var(--p-n-2);
+  --text-primary:var(--p-n-9);
+  --text-secondary:var(--p-n-7);
+  --text-muted:var(--p-n-6);
+  --border-subtle:var(--p-n-3);
+  --border-strong:var(--p-n-4);
+  --accent-primary:#5EE6BE;
+  --accent-primary:oklch(var(--p-accent-l) var(--p-accent-c) var(--accent-h));
+  --accent-on:#04120D;
+  --accent-on:oklch(.167 .024 var(--accent-h));
+} }</code></pre></div></div><div class="rail-panel" role="tabpanel" id="rp-5" aria-labelledby="rt-5" hidden><div class="rail-copy"><h3>IA</h3><p>IA amplia a capacidade. A decisão continua humana.</p><p class="rail-level">Em prática e em formação</p><div class="rail-links"><a class="link" href="/#ia">Como uso IA<span class="ico ico--arrow" aria-hidden="true"></span></a></div></div><div class="rail-art"><ol class="steps"><li><span><b>Problema</b>Começo pela pergunta de produto, não pela ferramenta.</span></li><li><span><b>Contexto</b>Reúno só o que pode ser usado e removo dados pessoais.</span></li><li><span><b>Estrutura</b>Organizo o material em um formato que o modelo e eu consigamos checar.</span></li><li><span><b>Processamento</b>O modelo resume, agrupa e levanta hipóteses.</span></li><li><span><b>Avaliação humana</b>Confiro cada afirmação na fonte. O que não tem fonte vira hipótese ou sai.</span></li><li><span><b>Decisão</b>A decisão e a responsabilidade ficam com a pessoa.</span></li><li><span><b>Entrega</b>O resultado entra no fluxo normal: Figma, documentação, código.</span></li></ol></div></div>
+  <details class="cmap-wrap"><summary class="btn btn--secondary btn--md">Mapa completo de competências e evidências<span class="ico ico--chevron" aria-hidden="true"></span></summary><div class="cmap" data-cmap>
+ <div class="cmap-head" aria-hidden="true"><span></span><span data-i="0">FiscalizaSP</span><span data-i="1">SIPLAC</span><span data-i="2">AppAnjo</span><span data-i="3">SitelPass</span><span data-i="4">SitelAccess</span><span data-i="5">Sicoob VGBL</span><span data-i="6">Correios</span><span data-i="7">Personas</span><span data-i="8">Este site</span></div>
+ <ul class="cmap-rows"><li class="cmap-row" data-cols="0,1,2,3,4,5,6">
+ <h3 class="cmap-h"><button type="button" class="cmap-btn" aria-expanded="true" aria-controls="cm-0"><span class="cn">Product Design</span><span class="status">Experiência comprovada</span></button></h3>
+ <span class="cmap-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span>
+ <div class="cmap-panel" id="cm-0"><p>Discovery, arquitetura da informação, jornadas, protótipos e UI para web e mobile.</p><ul><li><a href="/work/fiscaliza-sp.html">FiscalizaSP</a><span>Design mobile para operação em campo, captura de evidências, estados e exceções</span></li><li><a href="/work/siplac.html">SIPLAC</a><span>Pensamento sistêmico: simplificar processo regulado sem eliminar requisito</span></li><li><a href="/work/app-anjo.html">AppAnjo</a><span>Arquitetura de produto extenso, onboarding, personalização e responsabilidade em saúde</span></li><li><a href="/work/sitelpass.html">SitelPass</a><span>Jornada com biometria facial, consentimento e transparência</span></li><li><a href="/work/sitelaccess.html">SitelAccess</a><span>Operação rastreável: pessoas, permissões, histórico e sistema visual</span></li><li><a href="/work/sicoob-vgbl.html">Sicoob VGBL</a><span>Clareza em jornada financeira dentro de um app existente</span></li><li><a href="/work/correios.html">Site dos Correios</a><span>Arquitetura de informação e encontrabilidade em um serviço público</span></li></ul></div>
+</li><li class="cmap-row" data-cols="7">
+ <h3 class="cmap-h"><button type="button" class="cmap-btn" aria-expanded="true" aria-controls="cm-1"><span class="cn">UX Research</span><span class="status">Experiência comprovada</span></button></h3>
+ <span class="cmap-dots" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></span>
+ <div class="cmap-panel" id="cm-1"><p>Entrevistas, testes de usabilidade, etnografia, análise de sentimento, personas e jornadas.</p><ul><li><a href="/work/personas-grupo-primo.html">Personas no Grupo Primo</a><span>Rigor de pesquisa: etnografia, análise de sentimento, síntese e decisão</span></li></ul></div>
+</li><li class="cmap-row" data-cols="0,4,3,6">
+ <h3 class="cmap-h"><button type="button" class="cmap-btn" aria-expanded="true" aria-controls="cm-2"><span class="cn">Design Systems</span><span class="status">Experiência comprovada</span></button></h3>
+ <span class="cmap-dots" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span>
+ <div class="cmap-panel" id="cm-2"><p>Componentes, variantes, tokens semânticos, documentação e handoff no Figma. Design System no Sitelbra e na Accelera.</p><ul><li><a href="/work/fiscaliza-sp.html">FiscalizaSP</a><span>38 variáveis de design em 7 coleções no arquivo do projeto.</span></li><li><a href="/work/sitelaccess.html">SitelAccess</a><span>30 variáveis de design em 5 coleções no arquivo do projeto.</span></li><li><a href="/work/sitelpass.html">SitelPass</a><span>Guia de estilo, com tipografia e cores, na prancha do projeto.</span></li><li><a href="/work/correios.html">Site dos Correios</a><span>Páginas Style Guide e DS-Correios no arquivo do desafio.</span></li></ul></div>
+</li><li class="cmap-row" data-cols="8">
+ <h3 class="cmap-h"><button type="button" class="cmap-btn" aria-expanded="true" aria-controls="cm-3"><span class="cn">Front-end e acessibilidade</span><span class="status">Conhecimento técnico aplicado</span></button></h3>
+ <span class="cmap-dots" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span>
+ <div class="cmap-panel" id="cm-3"><p>HTML semântico, CSS/SASS e JavaScript; eMAG e Design System do GOV.BR. Este site é código escrito à mão.</p><ul><li><a href="/#como">Este site</a><span>Este site: HTML, CSS e JS escritos por mim, com tokens, foco visível, teclado e movimento reduzido.</span></li></ul></div>
+</li><li class="cmap-row" data-cols="">
+ <h3 class="cmap-h"><button type="button" class="cmap-btn" aria-expanded="true" aria-controls="cm-4"><span class="cn">Dados e análise</span><span class="status">Experiência comprovada</span></button></h3>
+ <span class="cmap-dots" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span>
+ <div class="cmap-panel" id="cm-4"><p>Power BI, Google Analytics, Hotjar e Clarity para ler uso e priorizar.</p><p class="cm-note">Sem projeto publicado aqui. Atuei como Analista de Dados na Lanlink; veja a trajetória em Sobre.</p></div>
+</li><li class="cmap-row" data-cols="8">
+ <h3 class="cmap-h"><button type="button" class="cmap-btn" aria-expanded="true" aria-controls="cm-5"><span class="cn">IA aplicada a produto</span><span class="status">Em prática e em formação</span></button></h3>
+ <span class="cmap-dots" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span>
+ <div class="cmap-panel" id="cm-5"><p>Claude e Figma Make em ideação, prototipação, UX writing e síntese de pesquisa; skills reutilizáveis.</p><ul><li><a href="/lab.html">Este site</a><span>Lab: auditor com 18 diretrizes de interação humano-IA e simulador de impacto, rodando no navegador.</span></li></ul></div>
+</li></ul>
+</div></details>
+ </div>
+</section>
+
 <section class="sec alt" id="como" aria-labelledby="c-h">
  <div class="wrap anat">
   <div>
@@ -213,76 +232,22 @@
  </div>
 </section>
 
-<section class="sec" aria-labelledby="s-h">
- <div class="wrap">
-  <div class="sec-head"><h2 id="s-h" class="h2">O que já provei e o que ainda estou construindo.</h2>
-  <p class="lede">Combino Product Design, pesquisa, estratégia, engenharia e IA. Cada competência diz em que nível ela está.</p></div>
-  <div class="cmap" data-cmap>
- <div class="cmap-head" aria-hidden="true"><span></span><span data-i="0">FiscalizaSP</span><span data-i="1">SIPLAC</span><span data-i="2">AppAnjo</span><span data-i="3">SitelPass</span><span data-i="4">SitelAccess</span><span data-i="5">Sicoob VGBL</span><span data-i="6">Correios</span><span data-i="7">Personas</span><span data-i="8">Este site</span></div>
- <ul class="cmap-rows"><li class="cmap-row" data-cols="0,1,2,3,4,5,6">
- <h3 class="cmap-h"><button type="button" class="cmap-btn" aria-expanded="true" aria-controls="cm-0"><span class="cn">Product Design</span><span class="status">Experiência comprovada</span></button></h3>
- <span class="cmap-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span>
- <div class="cmap-panel" id="cm-0"><p>Discovery, arquitetura da informação, jornadas, protótipos e UI para web e mobile.</p><ul><li><a href="/work/fiscaliza-sp.html">FiscalizaSP</a><span>Design mobile para operação em campo, captura de evidências, estados e exceções</span></li><li><a href="/work/siplac.html">SIPLAC</a><span>Pensamento sistêmico: simplificar processo regulado sem eliminar requisito</span></li><li><a href="/work/app-anjo.html">AppAnjo</a><span>Arquitetura de produto extenso, onboarding, personalização e responsabilidade em saúde</span></li><li><a href="/work/sitelpass.html">SitelPass</a><span>Jornada com biometria facial, consentimento e transparência</span></li><li><a href="/work/sitelaccess.html">SitelAccess</a><span>Operação rastreável: pessoas, permissões, histórico e sistema visual</span></li><li><a href="/work/sicoob-vgbl.html">Sicoob VGBL</a><span>Clareza em jornada financeira dentro de um app existente</span></li><li><a href="/work/correios.html">Site dos Correios</a><span>Arquitetura de informação e encontrabilidade em um serviço público</span></li></ul></div>
-</li><li class="cmap-row" data-cols="7">
- <h3 class="cmap-h"><button type="button" class="cmap-btn" aria-expanded="true" aria-controls="cm-1"><span class="cn">UX Research</span><span class="status">Experiência comprovada</span></button></h3>
- <span class="cmap-dots" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></span>
- <div class="cmap-panel" id="cm-1"><p>Entrevistas, testes de usabilidade, etnografia, análise de sentimento, personas e jornadas.</p><ul><li><a href="/work/personas-grupo-primo.html">Personas no Grupo Primo</a><span>Rigor de pesquisa: etnografia, análise de sentimento, síntese e decisão</span></li></ul></div>
-</li><li class="cmap-row" data-cols="0,4,3,6">
- <h3 class="cmap-h"><button type="button" class="cmap-btn" aria-expanded="true" aria-controls="cm-2"><span class="cn">Design Systems</span><span class="status">Experiência comprovada</span></button></h3>
- <span class="cmap-dots" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span>
- <div class="cmap-panel" id="cm-2"><p>Componentes, variantes, tokens semânticos, documentação e handoff no Figma. Design System no Sitelbra e na Accelera.</p><ul><li><a href="/work/fiscaliza-sp.html">FiscalizaSP</a><span>38 variáveis de design em 7 coleções no arquivo do projeto.</span></li><li><a href="/work/sitelaccess.html">SitelAccess</a><span>30 variáveis de design em 5 coleções no arquivo do projeto.</span></li><li><a href="/work/sitelpass.html">SitelPass</a><span>Guia de estilo, com tipografia e cores, na prancha do projeto.</span></li><li><a href="/work/correios.html">Site dos Correios</a><span>Páginas Style Guide e DS-Correios no arquivo do desafio.</span></li></ul></div>
-</li><li class="cmap-row" data-cols="8">
- <h3 class="cmap-h"><button type="button" class="cmap-btn" aria-expanded="true" aria-controls="cm-3"><span class="cn">Front-end e acessibilidade</span><span class="status">Conhecimento técnico aplicado</span></button></h3>
- <span class="cmap-dots" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span>
- <div class="cmap-panel" id="cm-3"><p>HTML semântico, CSS/SASS e JavaScript; eMAG e Design System do GOV.BR. Este site é código escrito à mão.</p><ul><li><a href="/#como">Este site</a><span>Este site: HTML, CSS e JS escritos por mim, com tokens, foco visível, teclado e movimento reduzido.</span></li></ul></div>
-</li><li class="cmap-row" data-cols="">
- <h3 class="cmap-h"><button type="button" class="cmap-btn" aria-expanded="true" aria-controls="cm-4"><span class="cn">Dados e análise</span><span class="status">Experiência comprovada</span></button></h3>
- <span class="cmap-dots" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span>
- <div class="cmap-panel" id="cm-4"><p>Power BI, Google Analytics, Hotjar e Clarity para ler uso e priorizar.</p><p class="cm-note">Sem projeto publicado aqui. Atuei como Analista de Dados na Lanlink; veja a trajetória em Sobre.</p></div>
-</li><li class="cmap-row" data-cols="8">
- <h3 class="cmap-h"><button type="button" class="cmap-btn" aria-expanded="true" aria-controls="cm-5"><span class="cn">IA aplicada a produto</span><span class="status">Em prática e em formação</span></button></h3>
- <span class="cmap-dots" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span>
- <div class="cmap-panel" id="cm-5"><p>Claude e Figma Make em ideação, prototipação, UX writing e síntese de pesquisa; skills reutilizáveis.</p><ul><li><a href="/lab.html">Este site</a><span>Lab: auditor com 18 diretrizes de interação humano-IA e simulador de impacto, rodando no navegador.</span></li></ul></div>
-</li></ul>
-</div>
- </div>
-</section>
-
 <section class="sec alt" id="ia" aria-labelledby="ia-h">
  <div class="wrap">
   <div class="sec-head"><h2 id="ia-h" class="h2">IA amplia a capacidade. A decisão continua humana.</h2>
   <p class="lede">Este é o fluxo que sigo ao usar Claude e Figma Make em pesquisa, prototipação e documentação. Descreve método, não resultado medido.</p></div>
   <ol class="flow"><li><b>Problema</b><span>Começo pela pergunta de produto, não pela ferramenta.</span></li><li><b>Contexto</b><span>Reúno só o que pode ser usado e removo dados pessoais.</span></li><li><b>Estrutura</b><span>Organizo o material em um formato que o modelo e eu consigamos checar.</span></li><li><b>Processamento</b><span>O modelo resume, agrupa e levanta hipóteses.</span></li><li><b>Avaliação humana</b><span>Confiro cada afirmação na fonte. O que não tem fonte vira hipótese ou sai.</span></li><li><b>Decisão</b><span>A decisão e a responsabilidade ficam com a pessoa.</span></li><li><b>Entrega</b><span>O resultado entra no fluxo normal: Figma, documentação, código.</span></li></ol>
   <dl class="rules"><div><dt>Revisão humana</dt><dd>Nenhuma saída de IA vai adiante sem leitura crítica.</dd></div><div><dt>Proteção de dados</dt><dd>Dado pessoal e informação de cliente não entram em ferramenta sem autorização. Em caso de dúvida, não entram.</dd></div><div><dt>Alucinação</dt><dd>Número, citação e fato sem fonte verificável não são publicados.</dd></div></dl>
-  <div class="code-note">
-   <p><b>Código real deste site</b> · primeiras linhas de tokens.css, que alimenta todas as páginas.</p>
-   <pre><code>:root {
-  --ground:#0A0B0C;
-  --surface:#121415;
-  --surface-2:#1A1D1E;
-  --ink:#EEECE7;
-  --ink-2:#BDC0BC;
-  --muted:#8E938F;
-  --accent:#5EE6BE;
-  --accent-ink:#04120D;
-  --line:#2A2E2F;
-  --f-display:&quot;Fraunces&quot;,Georgia,&quot;Times New Roman&quot;,serif;
-  --w-display:340;
-  --f-text:&quot;Schibsted Grotesk&quot;,ui-sans-serif,system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,sans-serif;
-  --step--1:clamp(.875rem,.85rem + .1vw,.9375rem);
-  --step-0:clamp(1.0625rem,1rem + .25vw,1.1875rem);
-}</code></pre>
-  </div>
  </div>
 </section>
 
-<section class="sec" aria-labelledby="lab-h">
+<section class="sec" id="lab" aria-labelledby="lab-h">
  <div class="wrap lab-tease">
   <div><h2 id="lab-h" class="h2">Lab: ferramentas que funcionam.</h2>
-  <p class="lede">Um auditor heurístico (10 heurísticas de Nielsen e 18 diretrizes para produtos com IA) e um simulador de impacto com a sua matemática. Rodam no navegador, sem enviar dados a ninguém. São projetos de laboratório, não trabalhos de clientes.</p>
-  <a class="btn" href="/lab.html" data-evt="lab_interaction" data-evt-tool="open">Abrir o Lab</a></div>
+  <p class="lede">Rodam no navegador, sem enviar dados a ninguém. São projetos de laboratório, não trabalhos de clientes.</p>
+  <div class="actions"><a class="btn btn--primary btn--md" href="/lab.html" data-evt="lab_interaction" data-evt-tool="open">Abrir o Lab<span class="ico ico--arrow" aria-hidden="true"></span></a><a class="btn btn--text" href="/design-system.html">Design System vivo<span class="ico ico--arrow" aria-hidden="true"></span></a></div></div>
   <div class="lab-tools">
-   <div><h3>Auditor heurístico</h3><p>Escolha entre 10 heurísticas de Nielsen ou 18 diretrizes para produtos com IA, registre problemas e recomendações, dê severidade de 0 a 4 e exporte em Markdown. Tudo fica salvo só no seu navegador.</p></div>
+   <div><h3>Auditor heurístico</h3><p>10 heurísticas de Nielsen e 18 diretrizes para produtos com IA. Severidade de 0 a 4 e exportação em Markdown.</p></div>
    <div class="live" data-contrast>
  <h3>Verificador de contraste</h3>
  <p>Informe duas cores e veja a razão de contraste WCAG 2.2. Já vem com o par de cores deste site. A conta roda no seu navegador.</p>
@@ -302,7 +267,7 @@
   <div class="sample" data-sample aria-hidden="true">Exemplo de texto</div>
  </div>
 </div>
-   <div><h3>Simulador de impacto</h3><p>Informe os seus números e veja três cenários, com a fórmula à mostra. Não usa dado de nenhum projeto meu.</p></div>
+   <div><h3>Simulador de impacto</h3><p>Seus números, três cenários, fórmula à mostra.</p></div>
   </div>
  </div>
 </section>
@@ -325,9 +290,9 @@
    <p class="lede">Escreva com o contexto e o prazo. Respondo por e-mail ou no LinkedIn.</p>
   </div>
   <div class="contact-actions">
-   <a class="btn big" href="mailto:eliasuxre@gmail.com?subject=Conversa%20sobre%20oportunidade" data-evt="contact_click" data-evt-where="footer">eliasuxre@gmail.com</a>
-   <button class="btn ghost" type="button" data-copy="eliasuxre@gmail.com" data-done="Copiado">Copiar e-mail</button>
-   <a class="link" href="https://www.linkedin.com/in/eliascandido" rel="noopener" target="_blank" data-evt="linkedin_click">LinkedIn<span class="sr"> (abre em nova aba)</span></a>
+   <a class="btn btn--primary btn--lg" href="mailto:eliasuxre@gmail.com?subject=Conversa%20sobre%20oportunidade" data-evt="contact_click" data-evt-where="footer">eliasuxre@gmail.com<span class="ico ico--arrow" aria-hidden="true"></span></a>
+   <button class="btn btn--outline btn--md" type="button" data-copy="eliasuxre@gmail.com" data-done="Copiado"><span class="ico ico--copy" aria-hidden="true"></span><span data-label>Copiar e-mail</span></button>
+   <a class="btn btn--text" href="https://www.linkedin.com/in/eliascandido" rel="noopener" target="_blank" data-evt="linkedin_click">LinkedIn<span class="ico ico--arrow-ur" aria-hidden="true"></span><span class="sr"> (abre em nova aba)</span></a>
   </div>
  </div>
 </section>
@@ -338,6 +303,9 @@
  </div>
 </footer>
 <dialog id="lb" aria-label="Visualizador de imagem"><div class="lb-bar"><span id="lb-cap"></span><div><button type="button" id="lb-prev" aria-label="Anterior">←</button><button type="button" id="lb-next" aria-label="Próxima">→</button><button type="button" id="lb-x" aria-label="Fechar">×</button></div></div><img id="lb-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></dialog>
+<dialog id="cmdk" class="cmdk" aria-label="Buscar e atalhos"><div class="cmdk-box"><div class="cmdk-field"><span class="ico ico--search" aria-hidden="true"></span><input id="cmdk-q" type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" aria-label="Buscar páginas, projetos e ações" autocomplete="off" spellcheck="false"></div><div class="cmdk-list" id="cmdk-list" role="listbox"></div><p class="cmdk-help"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Esc</kbd> fechar</span></p><div class="sr" id="cmdk-status" role="status" aria-live="polite"></div></div></dialog>
+<script type="application/json" id="cmdk-data">{"items": [{"g": "Páginas", "t": "Início", "h": "/", "k": "home inicio", "a": null}, {"g": "Páginas", "t": "Projetos", "h": "/#projetos", "k": "projects work cases", "a": null}, {"g": "Páginas", "t": "Do insight ao software", "h": "/#sistema", "k": "system insight research strategy design engineering ai", "a": null}, {"g": "Páginas", "t": "Anatomia de uma decisão", "h": "/#como", "k": "anatomy decision evidence", "a": null}, {"g": "Páginas", "t": "Como uso IA", "h": "/#ia", "k": "ai ia claude", "a": null}, {"g": "Páginas", "t": "Lab", "h": "/lab.html", "k": "lab tools", "a": null}, {"g": "Páginas", "t": "Design System vivo", "h": "/design-system.html", "k": "design system tokens buttons motion components", "a": null}, {"g": "Páginas", "t": "Sobre e trajetória", "h": "/sobre.html", "k": "about sobre career experience", "a": null}, {"g": "Projetos", "t": "FiscalizaSP", "h": "/work/fiscaliza-sp.html", "k": "App mobile · GovTech Designer UX/UI Sênior 2024", "a": null}, {"g": "Projetos", "t": "SIPLAC", "h": "/work/siplac.html", "k": "Sistema web · GovTech Analista de Dados e Designer UX/UI Sênior 2025", "a": null}, {"g": "Projetos", "t": "AppAnjo", "h": "/work/app-anjo.html", "k": "App mobile · Saúde Product Designer (freelance) 2021", "a": null}, {"g": "Projetos", "t": "SitelPass", "h": "/work/sitelpass.html", "k": "App mobile · Eventos e biometria Designer UX/UI Sênior 2024", "a": null}, {"g": "Projetos", "t": "SitelAccess", "h": "/work/sitelaccess.html", "k": "Plataforma web · Controle de acesso Designer UX/UI Sênior 2024", "a": null}, {"g": "Projetos", "t": "Sicoob VGBL", "h": "/work/sicoob-vgbl.html", "k": "App Android · Fintech UX/UI Designer 2021", "a": null}, {"g": "Projetos", "t": "Site dos Correios", "h": "/work/correios.html", "k": "Web · Projeto conceitual Pesquisa e design 2022", "a": null}, {"g": "Projetos", "t": "Personas no Grupo Primo", "h": "/work/personas-grupo-primo.html", "k": "UX Research · Fintech UX Researcher Pleno 2022", "a": null}, {"g": "Ferramentas", "t": "Auditor heurístico", "h": "/lab.html#auditor", "k": "nielsen heuristics audit", "a": null}, {"g": "Ferramentas", "t": "Verificador de contraste", "h": "/#lab", "k": "wcag contrast", "a": null}, {"g": "Ferramentas", "t": "Editor de tokens", "h": "/design-system.html#editor", "k": "tokens hue radius motion", "a": null}, {"g": "Ações", "t": "Copiar e-mail", "h": null, "k": "email contact copy", "a": {"copy": "eliasuxre@gmail.com"}}, {"g": "Ações", "t": "Enviar e-mail", "h": "mailto:eliasuxre@gmail.com", "k": "email contact mail", "a": null}, {"g": "Ações", "t": "Abrir LinkedIn", "h": "https://www.linkedin.com/in/eliascandido", "k": "linkedin", "a": {"ext": 1}}, {"g": "Ações", "t": "Mudar idioma (EN)", "h": null, "k": "language idioma english portugues", "a": {"lang": 1}}], "ph": "Buscar páginas, projetos e ações", "none": "Nada encontrado", "done": "E-mail copiado", "n": "{n} resultados"}</script>
 <script src="/assets/js/main.js" defer></script>
+
 </body>
 </html>
