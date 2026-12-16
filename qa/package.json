@@ -1,0 +1,14 @@
+{
+  "name": "ec-portfolio-qa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test integrity.spec.mjs",
+    "test:local": "BASE=http://localhost:8765 playwright test integrity.spec.mjs",
+    "baseline": "playwright test integrity.spec.mjs --update-snapshots"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0"
+  }
+}

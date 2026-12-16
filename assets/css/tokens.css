@@ -39,7 +39,7 @@
   --step-4:clamp(2.4rem,1.4rem + 4.3vw,5.9rem);
   --step-5:clamp(3.6rem,1rem + 11.6vw,12.5rem);
   /* espaço em escala de 1,5 a partir de .25rem */
-  --s-1:.25rem;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4.5rem;--s-9:7rem;--s-10:10rem;
+  --s-1:var(--sp-1);--s-2:var(--sp-2);--s-3:var(--sp-3);--s-4:var(--sp-4);--s-5:var(--sp-6);--s-6:var(--sp-7);--s-7:var(--sp-9);--s-8:var(--sp-10);--s-9:var(--sp-12);--s-10:var(--sp-14);
   --gutter:clamp(1.25rem,4vw,3rem);
   --max:1360px;
   /* raios e espessuras */
@@ -48,6 +48,8 @@
   --r-xs:4px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:24px;--r-2xl:32px;--r-3xl:40px;--r-pill:9999px;
   /* espaço de precisão: 4 8 12 16 20 24 32 40 48 64 80 96 128 160 */
   --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-7:32px;--sp-8:40px;--sp-9:48px;--sp-10:64px;--sp-11:80px;--sp-12:96px;--sp-13:128px;--sp-14:160px;
+  /* nomes do pedido de QA: space-N = N x 4 px. Mesma escala, outro nome para quem lê a especificação */
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--space-20:80px;--space-24:96px;--space-32:128px;--space-40:160px;
   --bw-1:1px;--bw-2:2px;
   /* duração: seis degraus, de feedback imediato a momento narrativo */
   --m-instant:80ms;--m-fast:120ms;--m-standard:200ms;--m-moderate:280ms;--m-complex:440ms;--m-cinematic:720ms;
@@ -130,6 +132,49 @@
 }
 }
 
+
+/* ---------------------------------------------------------------- 2b semânticos de espaço e superfície
+   Uma única escala (4 px) alimenta tudo. --s-* é apelido legado da mesma escala; não há mais valores soltos. */
+@layer tok-semantic{
+:root{
+  /* padding de componentes */
+  --pad-badge:var(--sp-1) var(--sp-3);
+  --pad-chip:var(--sp-2) var(--sp-4);
+  --pad-btn-sm:var(--sp-2) var(--sp-4);
+  --pad-btn:var(--sp-3) var(--sp-6);
+  --pad-cta:var(--sp-4) var(--sp-7);
+  --pad-menu:var(--sp-5);
+  --pad-modal:var(--sp-7);
+  /* padding de cartões: compacto, padrão e destaque */
+  --pad-card-compact:var(--sp-5);
+  --pad-card:var(--sp-7);
+  --pad-card-feature:var(--sp-9);
+  /* gaps */
+  --gap-card:var(--sp-6);
+  --gap-col:var(--sp-6);
+  --gap-component:var(--sp-5);
+  /* ritmo vertical e proximidade */
+  --space-section:var(--sp-12);
+  --space-editorial:var(--sp-10);
+  --space-title-desc:var(--sp-3);
+  --space-para:var(--sp-4);
+  --space-icon-text:var(--sp-2);
+  --space-nav:var(--sp-6);
+  --container-margin:var(--gutter);
+  /* raios: cartão padrão, compacto e destaque; aninhado = externo menos o respiro, nunca menos que 4 px */
+  --r-card:var(--r-xl);--r-card-compact:var(--r-lg);--r-card-feature:var(--r-2xl);
+  --r-nested:max(var(--r-xs),calc(var(--r-card) - var(--sp-3)));
+  /* tipografia de cartão: rótulo 13-15, conteúdo 18-24 */
+  --t-card-label:clamp(.8125rem,.78rem + .1vw,.9375rem);
+  --t-card-body:clamp(1.125rem,1rem + .45vw,1.5rem);
+  --t-card-title:clamp(1.25rem,1.1rem + .6vw,1.625rem);
+}
+@media (max-width:800px){:root{
+  --pad-card:var(--sp-6);--pad-card-feature:var(--sp-7);--gap-card:var(--sp-5);--gap-col:var(--sp-5);
+  --space-section:var(--sp-10);--space-editorial:var(--sp-9);--pad-modal:var(--sp-6);
+}}
+}
+
 /* ---------------------------------------------------------------- 3 de componente */
 @layer tok-component{
 :root{
@@ -144,8 +189,8 @@
   --btn-motion:var(--dur-fast);
   --btn-ease:var(--ease-standard);
   --nav-indicator:var(--accent-primary);
-  --card-surface:var(--surface-1);--card-border:var(--border-hair);--card-radius:var(--r-xl);
-  --input-bg:var(--bg-primary);--input-border:#3A3F41;--input-focus:var(--focus-ring);
+  --card-surface:var(--surface-1);--card-border:var(--border-hair);--card-radius:var(--r-card);
+  --input-bg:var(--bg-primary);--input-border:#66706D;--input-focus:var(--focus-ring);
   --modal-surface:var(--bg-secondary);
   --tooltip-bg:var(--text-primary);--tooltip-fg:var(--bg-primary);
 }

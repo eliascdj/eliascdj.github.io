@@ -108,6 +108,13 @@
 </div></section>
 
 
+<section class="ds-sec" id="espaco" aria-labelledby="ds-esp"><div class="wrap">
+ <h2 id="ds-esp" class="h2">Space and cards.</h2>
+ <p class="lede">One 4 px scale feeds everything. The legacy alias <code>--s-N</code> points to the same scale, so no stray values remain. Cards come in three sizes and read tokens, never raw numbers.</p>
+ <div class="ds-scroll"><table class="ds-mat"><caption class="sr">Space scale and semantic tokens</caption><thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Where it is used</th></tr></thead><tbody><tr><th scope="row"><code>--sp-1 to --sp-4</code></th><td>4, 8, 12, 16 px</td><td>icon and text, title and description, chips</td></tr><tr><th scope="row"><code>--sp-5, --sp-6</code></th><td>20, 24 px</td><td>compact card; standard card on mobile; gap between cards</td></tr><tr><th scope="row"><code>--sp-7</code></th><td>32 px</td><td>standard card on desktop (--pad-card)</td></tr><tr><th scope="row"><code>--sp-9</code></th><td>48 px</td><td>feature card (--pad-card-feature)</td></tr><tr><th scope="row"><code>--sp-10 to --sp-12</code></th><td>64, 80, 96 px</td><td>editorial rhythm and section spacing</td></tr><tr><th scope="row"><code>--sp-13, --sp-14</code></th><td>128, 160 px</td><td>opening breathing room</td></tr></tbody></table></div>
+ <p class="body" style="margin-block:var(--sp-6)">Radii: standard card 24 px (<code>--r-card</code>), compact 16 px, feature 32 px. A surface inside another uses the outer radius minus the padding, never below 4 px (<code>--r-nested</code>).</p>
+ <div class="tldr"><div><h3>Challenge</h3><p>Reduce the operational load without oversimplifying the process.</p></div><div><h3>Decision</h3><p>One single journey, with the camera as a guided part of the task.</p></div><div><h3>Delivery</h3><p>Standard card: 32 px padding on desktop, 24 px on mobile, height always set by content.</p></div></div>
+</div></section>
 <section class="ds-sec" id="botoes" aria-labelledby="ds3"><div class="wrap">
  <h2 id="ds3" class="h2">Button System.</h2>
  <p class="lede">Seven variants, five sizes, six states. Each variant has one job. There is no floating button because nothing in the product needs one.</p>

@@ -108,6 +108,13 @@
 </div></section>
 
 
+<section class="ds-sec" id="espaco" aria-labelledby="ds-esp"><div class="wrap">
+ <h2 id="ds-esp" class="h2">Espaço e cartões.</h2>
+ <p class="lede">Uma escala de 4 px alimenta tudo. O apelido antigo <code>--s-N</code> aponta para a mesma escala, então não existe valor solto. Cartões têm três tamanhos e leem tokens, nunca números.</p>
+ <div class="ds-scroll"><table class="ds-mat"><caption class="sr">Escala de espaço e tokens semânticos</caption><thead><tr><th scope="col">Token</th><th scope="col">Valor</th><th scope="col">Onde é usado</th></tr></thead><tbody><tr><th scope="row"><code>--sp-1 a --sp-4</code></th><td>4, 8, 12, 16 px</td><td>ícone e texto, título e descrição, chips</td></tr><tr><th scope="row"><code>--sp-5, --sp-6</code></th><td>20, 24 px</td><td>cartão compacto; cartão padrão no celular; gap entre cartões</td></tr><tr><th scope="row"><code>--sp-7</code></th><td>32 px</td><td>cartão padrão no desktop (--pad-card)</td></tr><tr><th scope="row"><code>--sp-9</code></th><td>48 px</td><td>cartão de destaque (--pad-card-feature)</td></tr><tr><th scope="row"><code>--sp-10 a --sp-12</code></th><td>64, 80, 96 px</td><td>ritmo editorial e espaço entre seções</td></tr><tr><th scope="row"><code>--sp-13, --sp-14</code></th><td>128, 160 px</td><td>respiros de abertura</td></tr></tbody></table></div>
+ <p class="body" style="margin-block:var(--sp-6)">Raios: cartão padrão 24 px (<code>--r-card</code>), compacto 16 px, destaque 32 px. Superfície dentro de superfície usa o raio externo menos o respiro, nunca menos que 4 px (<code>--r-nested</code>).</p>
+ <div class="tldr"><div><h3>Desafio</h3><p>Reduzir a carga operacional sem simplificar demais o processo.</p></div><div><h3>Decisão</h3><p>Uma única jornada, com a câmera como parte guiada da tarefa.</p></div><div><h3>Entrega</h3><p>Cartão padrão: 32 px de respiro no desktop, 24 px no celular, altura sempre pelo conteúdo.</p></div></div>
+</div></section>
 <section class="ds-sec" id="botoes" aria-labelledby="ds3"><div class="wrap">
  <h2 id="ds3" class="h2">Button System.</h2>
  <p class="lede">Sete variantes, cinco tamanhos, seis estados. Cada variante tem uma função. Não há botão flutuante porque nada no produto pede um.</p>

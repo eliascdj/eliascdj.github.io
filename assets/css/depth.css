@@ -17,9 +17,13 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
   -webkit-backdrop-filter:blur(16px) saturate(1.35);backdrop-filter:blur(16px) saturate(1.35);
   box-shadow:var(--elev-2)}
 .menu ul a{border-radius:var(--r-pill)}
+.brand{display:inline-flex;align-items:center;min-height:44px}
 .menu-btn{border-radius:var(--r-pill);border-color:var(--border-edge)}
-@media (max-width:1000px){
-  .top .bar{border-radius:var(--r-xl)}
+@media (max-width:1200px){
+  /* marca e botão Menu nunca quebram em duas linhas, nem em 320 px */
+  .top .bar{border-radius:var(--r-xl);flex-wrap:nowrap;gap:var(--sp-3);padding-inline:var(--sp-4)}
+  .brand{min-width:0;white-space:nowrap;font-size:clamp(1.25rem,6vw,1.6rem)}
+  .menu-btn{flex:none}
   .top .menu{top:calc(100% + var(--sp-2));left:0;right:0;border:1px solid var(--border-edge);border-radius:var(--r-xl);
     background:var(--surface-1);box-shadow:var(--elev-3);padding:var(--sp-5)}
 }
@@ -156,16 +160,35 @@ pre,.boardwrap img,.case-phones img,.case-board img,.boards img,.shots img,.feat
 /* ---------------------------------------------------------------- sistema de cartões: superfície, borda, raio, elevação */
 .heur section,.tool,.card,.tldr>div,.decs>div,.rules>div,.nota,.scen li,.flag,.flow li,.metrics li,.chain li,.skills li{border-radius:var(--card-radius)}
 .heur section,.tool,.tldr>div,.decs>div,.rules>div,.metrics li{background:var(--surface-1);border:1px solid var(--card-border);box-shadow:var(--elev-1)}
-/* cartões com borda precisam de respiro interno e não deixam o texto vazar */
-.tldr>div,.decs>div,.rules>div,.metrics li{padding:var(--sp-7,2rem);min-width:0;overflow-wrap:break-word}
-.tool{padding:var(--sp-7,2rem)}
-.tldr,.decs,.rules,.metrics{align-items:stretch}
-.tldr>div{display:flex;flex-direction:column;gap:var(--sp-3,.75rem)}
-.tldr h3{margin-bottom:0}
-.tldr p{font-size:var(--step-0)}
-.metrics{gap:var(--sp-6,1.5rem)}
-.tldr{gap:var(--sp-6,1.5rem)}
-@media (max-width:800px){.tldr>div,.decs>div,.rules>div,.metrics li,.tool{padding:var(--sp-6,1.5rem)}}
+/* ---------------------------------------------------------------- sistema único de cartões
+   Três camadas de tamanho (compacto, padrão, destaque), todas lendo os tokens semânticos.
+   Altura sempre intrínseca: nada de height/overflow para esconder conteúdo. */
+.heur section,.tool,.card,.tldr>div,.decs>div,.rules>div,.nota>div,.metrics li,.lab-tools>div,.ap{border-radius:var(--r-card)}
+.flow li,.chain li,.scen div,.summary div,.flag{border-radius:var(--r-card-compact)}
+.nota,.scen li,.skills li{border-radius:var(--r-card)}
+.tldr>div,.decs>div,.rules>div,.metrics li,.tool,.heur section,.lab-tools>div,.nota>div,.ap{padding:var(--pad-card);min-width:0}
+.flow li,.chain li,.scen div,.summary div{padding:var(--pad-card-compact);min-width:0}
+.flag{padding:var(--pad-card-compact)}
+.tldr,.decs,.rules,.metrics,.lab-tools,.flow,.scen,.summary{gap:var(--gap-card)}
+.tldr,.rules{align-items:stretch}
+.tldr>div{display:flex;flex-direction:column;gap:var(--space-title-desc)}
+.tldr h3{margin:0;font:600 var(--t-card-label)/1.3 var(--f-text);letter-spacing:.01em}
+.tldr p{font:var(--w-display) var(--t-card-body)/1.5 var(--f-display);text-wrap:pretty;overflow-wrap:break-word;hyphens:manual}
+.decs dt,.rules dt{margin-bottom:var(--space-title-desc)}
+.nota>div .h4{margin-bottom:var(--space-title-desc)}
+.nota-k{margin-bottom:var(--space-icon-text)}
+.metrics b{font-size:clamp(2.4rem,1.8rem + 2.4vw,4rem)}
+.metrics li{display:flex;flex-direction:column;gap:var(--space-icon-text)}
+.metrics span,.metrics small{margin-top:0}
+.nota figure img,.note-fig img,.hs-wrap img,.boards img,.shots img{border-radius:var(--r-lg)}
+.tool input,.tool select,.tool textarea,.cfield input[type=text],.cfield input[type=color]{border-color:var(--input-border)}
+/* WCAG 1.4.11: contorno de campo com pelo menos 3:1 contra o fundo; foco com anel de 2 px mais afastamento */
+.tool input:focus-visible,.tool select:focus-visible,.tool textarea:focus-visible,.cfield input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sample,.cfield input[type=text],.cfield input[type=color],.tool input,.tool select,.tool textarea{border-radius:var(--r-md)}
+.atag,.chip{border-radius:var(--r-pill)}
+/* superfície dentro de superfície: raio externo menos o respiro, padding compacto */
+.tool .heur section,.tool .scen div,.tool .summary div,.lab-tools>div .live-out,.lab-tools .tool{border-radius:var(--r-lg)}
+.tool .heur section{padding:var(--pad-card-compact)}
 .heur section{transition:border-color var(--dur-standard) var(--ease-standard),box-shadow var(--dur-standard) var(--ease-standard)}
 .heur section:focus-within{border-color:var(--border-accent);box-shadow:var(--elev-2)}
 @media (hover:hover){.heur section:hover{border-color:var(--border-edge);box-shadow:var(--elev-2)}}

@@ -178,7 +178,7 @@ if(lb&&lb.showModal){
 /* indicador de navegação: desliza entre links com mola controlada; sem JS fica o sublinhado estático */
 (function(){
   var ul=$("ul[data-nav]"),ind=ul&&$(".nav-ind",ul);if(!ind)return;
-  var wide=matchMedia("(min-width:1001px)");
+  var wide=matchMedia("(min-width:1201px)");
   function pos(a){var r=a.getBoundingClientRect(),u=ul.getBoundingClientRect();ul.style.setProperty("--x",(r.left-u.left)+"px");ul.style.setProperty("--w",r.width+"px");ind.style.setProperty("--x",(r.left-u.left)+"px");ind.style.setProperty("--w",r.width+"px")}
   function rest(){var c=$("a[aria-current]",ul);if(c&&wide.matches){pos(c);ul.classList.add("has-ind")}else ul.classList.remove("has-ind")}
   $$("a",ul).forEach(function(a){["pointerenter","focus"].forEach(function(ev){a.addEventListener(ev,function(){if(wide.matches){pos(a);ul.classList.add("has-ind")}})})});

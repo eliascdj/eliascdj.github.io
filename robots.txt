@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /qa/
+
 Sitemap: https://eliascandido.dpdns.org/sitemap.xml

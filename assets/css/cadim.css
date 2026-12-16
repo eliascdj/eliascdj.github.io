@@ -236,3 +236,12 @@
   .cd-poses{grid-template-columns:repeat(4,1fr);gap:.4rem}
   .cd-hs{width:44px;height:44px}
 }
+
+/* QA 2026-12: hotspots nunca cortados pela moldura; legendas de poses sem vazar; avisos longos sem pílula quebrada */
+.cd-hsbox{overflow:visible}
+.cd-hsbox img{border-radius:var(--cd-r-lg)}
+.cd-pose{min-width:0}
+.cd-pose span{overflow-wrap:anywhere;text-align:center}
+@media (max-width:420px){.cd-poses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* a pílula quebra em duas linhas abaixo de ~560 px; com raio de 999 px o texto encosta na curva */
+@media (max-width:560px){.cd-demo{border-radius:var(--cd-r-md);padding:.875rem 1rem;align-items:flex-start}}
