@@ -53,7 +53,7 @@ Nem todos os tokens de padding de botão e menu estão ligados aos componentes e
 
 Primeiras rodadas falharam por defeitos do **teste**, não do site, e foram corrigidos: medição feita no meio da rolagem suave do site, nome acessível calculado só pelo texto (ignorava `alt` de imagem e `<label>`), CTA decorativo com `aria-hidden` dentro de cartão com link esticado contado como "clicável sem teclado", e miniaturas de 860 a 1000 px de altura, maiores que a tela, acusadas por terem o topo sob o cabeçalho (o que importa é a parte visível). Nenhum ajuste de CSS ou HTML do site foi necessário.
 
-Limites: isso automatiza a parte mecânica. **Não** avalia se a ordem de foco faz sentido para quem lê, nem o que um leitor de tela anuncia (NVDA, VoiceOver, TalkBack). Também não cobre o diálogo de busca (Ctrl K) nem a caixa de ampliação das imagens por teclado, só que seus botões de abertura são alcançáveis.
+Limites: isso automatiza a parte mecânica. **Não** avalia se a ordem de foco faz sentido para quem lê, nem o que um leitor de tela anuncia (NVDA, VoiceOver, TalkBack). Também não cobre a caixa de ampliação das imagens por teclado, só que seus botões de abertura são alcançáveis. A busca (Ctrl K) foi removida do site em 17/12/2026, a pedido, e não faz mais parte do teste.
 
 ## Limitações (sem maquiagem)
 

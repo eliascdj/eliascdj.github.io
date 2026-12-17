@@ -203,57 +203,6 @@ if(lb&&lb.showModal){
   });
   sel(0,false,true);
 })();
-
-/* paleta de comandos (Ctrl/Cmd+K): padrão combobox + listbox, foco volta ao ponto de origem */
-(function(){
-  var dlg=$("#cmdk"),src=$("#cmdk-data");if(!dlg||!src||typeof dlg.showModal!=="function")return;
-  var D=JSON.parse(src.textContent),q=$("#cmdk-q"),list=$("#cmdk-list"),st=$("#cmdk-status"),view=[],act=0,last=null,tm;
-  function norm(x){return x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
-  function filter(){
-    var toks=norm(q.value.trim()).split(/\s+/).filter(Boolean);
-    view=D.items.filter(function(it){var h=norm(it.t+" "+(it.k||"")+" "+it.g);return toks.every(function(t){return h.indexOf(t)>-1})});
-    var full=norm(q.value.trim());
-    if(full){var sc=function(it){var t=norm(it.t);return t.indexOf(full)===0?0:t.indexOf(full)>-1?1:2};
-      view=view.map(function(it,i){return{it:it,i:i,s:sc(it)}}).sort(function(a,b){return a.s-b.s||a.i-b.i}).map(function(o){return o.it})}
-    act=0;render();
-    clearTimeout(tm);tm=setTimeout(function(){st.textContent=view.length?D.n.replace("{n}",view.length):D.none},350);
-  }
-  function render(){
-    list.textContent="";
-    if(!view.length){var e=d.createElement("p");e.className="cmdk-empty";e.textContent=D.none;list.appendChild(e);q.removeAttribute("aria-activedescendant");return}
-    var g=null,grp=null;
-    view.forEach(function(it,i){
-      if(it.g!==g){g=it.g;grp=d.createElement("div");grp.setAttribute("role","group");grp.setAttribute("aria-label",g);var h=d.createElement("div");h.className="cmdk-group";h.setAttribute("aria-hidden","true");h.textContent=g;grp.appendChild(h);list.appendChild(grp)}
-      var o=d.createElement("div");o.id="cmdk-o-"+i;o.className="cmdk-item";o.setAttribute("role","option");o.setAttribute("aria-selected",i===act);
-      var a=d.createElement("span");a.textContent=it.t;o.appendChild(a);
-      if(it.h&&it.h.charAt(0)!=="#"&&!it.a){var sm=d.createElement("small");sm.textContent=it.h.replace(/^https?:\/\//,"").replace(/^mailto:/,"").slice(0,34);o.appendChild(sm)}
-      o.addEventListener("click",function(){run(it)});o.addEventListener("pointermove",function(){if(act!==i){act=i;mark()}});
-      grp.appendChild(o);
-    });
-    mark();
-  }
-  function mark(){
-    $$(".cmdk-item",list).forEach(function(o,i){var on=i===act;o.setAttribute("aria-selected",on);if(on){q.setAttribute("aria-activedescendant",o.id);o.scrollIntoView({block:"nearest"})}});
-  }
-  function run(it){
-    var a=it.a||{};
-    if(a.copy){dlg.close();copyText(a.copy,D.done,a.copy,null);return}
-    if(a.lang){var lg=$(".lang");dlg.close();if(lg)location.href=lg.getAttribute("href");return}
-    dlg.close();
-    if(a.ext)window.open(it.h,"_blank","noopener");else if(it.h)location.href=it.h;
-    track("lab_interaction",{tool:"command_palette",item:it.t});
-  }
-  function open(){last=d.activeElement;q.value="";filter();dlg.showModal();q.focus();track("lab_interaction",{tool:"command_palette",item:"open"})}
-  q.addEventListener("input",filter);
-  q.addEventListener("keydown",function(e){
-    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!view.length)return;act=(act+(e.key==="ArrowDown"?1:-1)+view.length)%view.length;mark()}
-    else if(e.key==="Enter"){e.preventDefault();if(view[act])run(view[act])}
-  });
-  dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
-  dlg.addEventListener("close",function(){if(last&&last.focus)last.focus()});
-  $$("[data-cmdk-open]").forEach(function(b){b.addEventListener("click",function(){var m=$("#menu"),mb=$(".menu-btn");if(m&&m.classList.contains("open")){m.classList.remove("open");if(mb)mb.setAttribute("aria-expanded","false")}open()})});
-  d.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==="k"){e.preventDefault();dlg.open?dlg.close():open()}});
-})();
 })();
 
 /* rodada 7: luz que acompanha o cursor e profundidade do hero. Só ponteiro fino, nunca com movimento reduzido. */

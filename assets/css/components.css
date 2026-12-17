@@ -113,10 +113,7 @@
 .menu ul.has-ind .nav-ind{opacity:1}
 .menu ul.has-ind a[aria-current]{box-shadow:none}
 .menu ul:not(.has-ind) a[aria-current]{box-shadow:inset 0 -2px 0 var(--nav-indicator)}
-.cmdk-open{gap:.55rem}
-.cmdk-open kbd{font:500 .75rem/1 var(--f-text);color:var(--text-muted);border:1px solid var(--border-subtle);border-radius:var(--radius);padding:.2rem .4rem}
-@media (pointer:coarse){.cmdk-open kbd{display:none}}
-@media (max-width:1200px){.menu ul .nav-ind{display:none}.menu ul:not(.has-ind) a[aria-current],.menu ul.has-ind a[aria-current]{box-shadow:inset 3px 0 0 var(--nav-indicator)}.cmdk-open{justify-content:center;min-block-size:48px}}
+@media (max-width:1200px){.menu ul .nav-ind{display:none}.menu ul:not(.has-ind) a[aria-current],.menu ul.has-ind a[aria-current]{box-shadow:inset 3px 0 0 var(--nav-indicator)}}
 
 /* ================================================================ hero */
 .hero2{padding-block:var(--s-6) var(--s-8);position:relative;overflow:clip}
@@ -294,25 +291,6 @@ html:not(.js) .rail-tabs{display:none}html:not(.js) .rail-panel[hidden]{display:
 .row-th{overflow:clip;border-radius:var(--radius)}.row-th img{transition:transform var(--dur-moderate) var(--ease-entrance)}
 
 /* ================================================================ paleta de comandos */
-.cmdk{inline-size:min(640px,calc(100vw - 2rem));max-inline-size:none;padding:0;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--modal-surface);color:var(--text-primary);margin-block-start:min(14vh,8rem);box-shadow:0 24px 64px rgb(0 0 0 / .55)}
-.cmdk::backdrop{background:rgb(4 5 6 / .72)}
-@media (prefers-reduced-motion:no-preference){.cmdk[open]{animation:cmdk-in var(--dur-moderate) var(--ease-entrance)}.cmdk[open]::backdrop{animation:fade var(--dur-standard) linear}}
-@keyframes cmdk-in{from{opacity:0;transform:translateY(var(--dist-m)) scale(.985)}}@keyframes fade{from{opacity:0}}
-.cmdk-box{display:flex;flex-direction:column;max-block-size:min(70vh,560px)}
-.cmdk-field{display:flex;align-items:center;gap:var(--s-3);padding:0 var(--s-4);border-bottom:1px solid var(--border-subtle)}
-.cmdk-field .ico{color:var(--text-muted)}
-.cmdk-field input{flex:1;min-inline-size:0;min-block-size:56px;background:transparent;border:0;color:inherit;font:400 var(--step-0)/1.2 var(--f-text)}
-.cmdk-field input:focus{outline:none}
-.cmdk-field:focus-within{box-shadow:inset 0 -2px 0 var(--focus-ring)}
-.cmdk-list{overflow:auto;padding:var(--s-2);scroll-padding:var(--s-2)}
-.cmdk-group{padding:var(--s-3) var(--s-3) var(--s-1);font-size:.8125rem;color:var(--text-muted)}
-.cmdk-item{display:flex;align-items:center;gap:var(--s-3);min-block-size:44px;padding:.5rem var(--s-3);border-radius:var(--radius);cursor:pointer;color:var(--text-secondary);transition:background-color var(--dur-instant)}
-.cmdk-item span:first-child{flex:1;min-inline-size:0}
-.cmdk-item small{color:var(--text-muted);font-size:.8125rem}
-.cmdk-item[aria-selected=true]{background:var(--surface-elevated);color:var(--text-primary);box-shadow:inset 2px 0 0 var(--accent-primary)}
-.cmdk-empty{padding:var(--s-6) var(--s-4);color:var(--text-muted);text-align:center}
-.cmdk-help{display:flex;gap:var(--s-4);flex-wrap:wrap;padding:var(--s-3) var(--s-4);border-top:1px solid var(--border-subtle);font-size:.8125rem;color:var(--text-muted)}
-.cmdk-help kbd{font:500 .75rem/1 var(--f-text);border:1px solid var(--border-subtle);border-radius:var(--radius);padding:.15rem .35rem;margin-inline-end:.25rem}
 
 /* ================================================================ página Design System */
 .ds-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s-6)}
@@ -363,7 +341,7 @@ html:not(.js) .rail-tabs{display:none}html:not(.js) .rail-panel[hidden]{display:
 
 /* ================================================================ preferências do sistema */
 @media (forced-colors:active){.btn{border:1px solid ButtonText}.btn:focus-visible,.link:focus-visible{outline:2px solid Highlight}.rail-tab[aria-selected=true] .dot{forced-color-adjust:none;background:Highlight}}
-@media print{.cmdk,.cmdk-open{display:none}}
+
 
 /* citação do trilho, ícone em links e escopo do editor de tokens */
 .rail-art .q{margin:0}.rail-art .q p{font:var(--w-display) var(--step-2)/1.15 var(--f-display);letter-spacing:-.015em;text-wrap:balance}

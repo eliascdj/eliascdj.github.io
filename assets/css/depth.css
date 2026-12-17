@@ -70,9 +70,7 @@ body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;op
 .row-th,.row-th img{border-radius:var(--r-md)}
 .rail-art{border-radius:var(--r-xl)}
 .rail-art .shots img{border-radius:var(--r-md)}
-.cmdk{border-radius:var(--r-xl);box-shadow:var(--elev-3);border:1px solid var(--border-edge)}
-.cmdk-item{border-radius:var(--r-md)}
-kbd,.cmdk-open kbd,.cmdk-help kbd{border-radius:var(--r-xs)}
+kbd{border-radius:var(--r-xs)}
 .chip,.atag{border-radius:var(--r-pill)}
 .tool input,.tool select,.tool textarea,.cfield input[type=text],.sample,.ds-mctl select,.ds-lane{border-radius:var(--r-md)}
 .ds-prev{border-radius:var(--r-xl)}
