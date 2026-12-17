@@ -34,7 +34,7 @@
       var surf=bw||(parse(cs.backgroundColor)[3]>.5&&parseFloat(cs.borderTopLeftRadius)>=8);
       if(surf&&r.width>=120&&r.height>=48&&e.children.length&&!/^(BUTTON|A|INPUT|SELECT|TEXTAREA|TD|TH|TR|TABLE|SUMMARY|LABEL)$/.test(e.tagName)&&!e.closest('button,a,.btn,[role=button],pre')&&!inScroller(e,win)&&cs.overflowX!=='auto'&&cs.overflowX!=='scroll'){
         var min=1e9,tw=doc.createTreeWalker(e,NodeFilter.SHOW_TEXT),n;
-        while((n=tw.nextNode())){if(!n.textContent.trim()||(n.parentElement&&n.parentElement.closest('.cd-hs,[data-qa-overhang]')))continue;var rg=doc.createRange();rg.selectNodeContents(n);var rs=rg.getClientRects();for(var i=0;i<rs.length;i++){var q=rs[i];if(!q.width)continue;min=Math.min(min,q.left-r.left,q.top-r.top,r.right-q.right,r.bottom-q.bottom)}}
+        while((n=tw.nextNode())){if(!n.textContent.trim()||(n.parentElement&&n.parentElement.closest('.cd-hs,[data-qa-overhang],.sr')))continue;var rg=doc.createRange();rg.selectNodeContents(n);var rs=rg.getClientRects();for(var i=0;i<rs.length;i++){var q=rs[i];if(!q.width)continue;min=Math.min(min,q.left-r.left,q.top-r.top,r.right-q.right,r.bottom-q.bottom)}}
         if(min<(opt.minPad||12)&&min!==1e9)add('texto-encostado',e,'folga mínima '+Math.round(min)+'px');
       }
     });
