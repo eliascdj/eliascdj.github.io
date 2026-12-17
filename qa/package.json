@@ -5,7 +5,8 @@
   "scripts": {
     "test": "playwright test integrity.spec.mjs",
     "test:local": "BASE=http://localhost:8765 playwright test integrity.spec.mjs",
-    "baseline": "playwright test integrity.spec.mjs --update-snapshots"
+    "baseline": "playwright test integrity.spec.mjs --update-snapshots",
+    "test:teclado": "playwright test teclado.spec.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",

@@ -40,9 +40,24 @@ Nem todos os tokens de padding de botão e menu estão ligados aos componentes e
 - **Regressão visual**: 21 imagens de referência geradas (7 rotas x 390, 768 e 1440 px) e uma segunda execução passou. Isso só prova que a página é estável na mesma máquina. As imagens ocupam 43 MB e dependem do sistema operacional, então não foram para o repositório (`qa/.gitignore`). Para gerar de novo: `npm run baseline`.
 - Dois erros do próprio teste foram corrigidos no caminho: o servidor local de uma conexão só recusava requisições e simulava imagens quebradas, e o teste de imagem não esperava a decodificação.
 
+## Teste de teclado (executado em 16/12/2026, Chromium, servidor local)
+
+`qa/teclado.spec.mjs`: 55 testes passaram (27 páginas x 1280 e 390 px, mais o menu móvel). Em cada página o teste aperta Tab até 250 vezes e confere:
+
+- o primeiro foco é o link "Pular para o conteúdo";
+- todo elemento focado tem indicador visível (contorno ou sombra, inclusive o anel esticado de cartões inteiros, que fica no `::after`);
+- nenhum elemento focado fica fora da tela, nem com a parte visível tapada pelo cabeçalho fixo (WCAG 2.4.11);
+- todo elemento focado tem nome acessível (aria-label, rótulo, texto, title ou alt de imagem interna);
+- o foco não prende (sem armadilha) e nada com cursor de clique fica sem acesso por teclado;
+- no celular, Enter abre o menu, o foco entra nele e Esc fecha e devolve o foco ao botão.
+
+Primeiras rodadas falharam por defeitos do **teste**, não do site, e foram corrigidos: medição feita no meio da rolagem suave do site, nome acessível calculado só pelo texto (ignorava `alt` de imagem e `<label>`), CTA decorativo com `aria-hidden` dentro de cartão com link esticado contado como "clicável sem teclado", e miniaturas de 860 a 1000 px de altura, maiores que a tela, acusadas por terem o topo sob o cabeçalho (o que importa é a parte visível). Nenhum ajuste de CSS ou HTML do site foi necessário.
+
+Limites: isso automatiza a parte mecânica. **Não** avalia se a ordem de foco faz sentido para quem lê, nem o que um leitor de tela anuncia (NVDA, VoiceOver, TalkBack). Também não cobre o diálogo de busca (Ctrl K) nem a caixa de ampliação das imagens por teclado, só que seus botões de abertura são alcançáveis.
+
 ## Limitações (sem maquiagem)
 
-- O axe-core detecta só parte dos problemas de acessibilidade. Navegação por teclado, ordem de foco em todos os fluxos, leitor de tela e foco não encoberto pelo cabeçalho fixo **não** foram testados.
+- O axe-core detecta só parte dos problemas de acessibilidade. Leitor de tela e a lógica da ordem de foco (só a parte mecânica do teclado foi testada, ver seção acima) **não** foram avaliados por pessoa.
 - O contraste do `audit.js` só cobre texto sobre fundo sólido. Texto sobre imagem, gradiente e efeitos de luz precisa de olho humano. O axe também não resolve esses casos.
 - Só Chromium. Não houve teste em Safari, Firefox nem em aparelho físico.
 - A revisão visual foi amostral (home, FiscalizaSP, Lab, Design System, página de QA e cabeçalho em 320 px). As outras páginas foram checadas por medição e pelos testes.
