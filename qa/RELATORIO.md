@@ -32,17 +32,27 @@ Nem todos os tokens de padding de botão e menu estão ligados aos componentes e
 
 Última varredura: **0 achados** em 448 renderizações. Estado anterior (antes das correções de cabeçalho e Cadim): 4 tipos de achado, em até 135 renderizações cada.
 
+## Testes com Playwright e axe-core (executados em 16/12/2026, Chromium, servidor local)
+
+- **Integridade**: 378 testes (27 rotas x 14 larguras: 320, 360, 375, 390, 430, 480, 768, 820, 1024, 1280, 1366, 1440, 1920, 2560). Todos passaram: sem rolagem horizontal, sem texto encostado ou cortado, sem imagem quebrada ou deformada, sem erro de console, sem requisição falhada, sem variável CSS indefinida.
+- **Reflow** equivalente a zoom de 125, 150 e 200% (1024, 853 e 640 px) em três páginas: passou.
+- **Acessibilidade (axe-core, WCAG 2.0 a 2.2 AA)**: 27 páginas. Na primeira rodada, as 27 falharam em 1 regra (`label-content-name-mismatch`: o link "EN" tinha o nome acessível "Mudar para inglês", sem a sigla visível), e as 2 páginas do Cadim em mais 11 nós (links do índice e pontos de destaque). Corrigido, e o resultado final é **27 de 27 sem violações**.
+- **Regressão visual**: 21 imagens de referência geradas (7 rotas x 390, 768 e 1440 px) e uma segunda execução passou. Isso só prova que a página é estável na mesma máquina. As imagens ocupam 43 MB e dependem do sistema operacional, então não foram para o repositório (`qa/.gitignore`). Para gerar de novo: `npm run baseline`.
+- Dois erros do próprio teste foram corrigidos no caminho: o servidor local de uma conexão só recusava requisições e simulava imagens quebradas, e o teste de imagem não esperava a decodificação.
+
 ## Limitações (sem maquiagem)
 
-- O contraste automático só cobre texto sobre fundo sólido. Texto sobre imagem, gradiente e efeitos de luz não foi medido e precisa de olho humano.
-- O teste de Playwright com axe-core (`qa/integrity.spec.mjs`) está escrito, mas **não foi executado**: exige instalar `@playwright/test`, `@axe-core/playwright` e um navegador. Por isso não há resultado de axe, de regressão visual por imagem nem de navegação por teclado com leitor de tela. As imagens de referência de regressão visual não existem ainda: precisam ser geradas uma vez com `npm run baseline` e aprovadas por uma pessoa.
-- Não houve teste em Safari nem Firefox, nem em aparelho físico. Só no navegador do painel (Chromium).
-- A revisão visual foi amostral (páginas listadas acima). As outras páginas foram checadas apenas pelas medições.
-- Heurísticas de Nielsen e princípios de design: não foi feita uma avaliação formal documentada nesta rodada. Os achados acima vieram de medição e de inspeção, não de uma matriz de severidade.
-- Motion: não foi alterado. A revisão de movimento (item 23 do pedido) ficou para uma etapa seguinte, de propósito, depois da correção estrutural.
-- Cache: os arquivos CSS não têm versão no nome. Quem abriu o site nos últimos minutos antes da publicação pode ver o CSS antigo por até cerca de 10 minutos.
+- O axe-core detecta só parte dos problemas de acessibilidade. Navegação por teclado, ordem de foco em todos os fluxos, leitor de tela e foco não encoberto pelo cabeçalho fixo **não** foram testados.
+- O contraste do `audit.js` só cobre texto sobre fundo sólido. Texto sobre imagem, gradiente e efeitos de luz precisa de olho humano. O axe também não resolve esses casos.
+- Só Chromium. Não houve teste em Safari, Firefox nem em aparelho físico.
+- A revisão visual foi amostral (home, FiscalizaSP, Lab, Design System, página de QA e cabeçalho em 320 px). As outras páginas foram checadas por medição e pelos testes.
+- Heurísticas de Nielsen e princípios de design: não foi feita avaliação formal documentada. Os achados vieram de medição e inspeção.
+- Motion: não foi alterado nesta rodada, de propósito.
+- Os testes rodaram contra o servidor local. Rode `npm test` (aponta para o site no ar) depois que o cache de CSS expirar.
+- Cache: os arquivos CSS não têm versão no nome. Quem abriu o site pouco antes da publicação pode ver o CSS antigo por até cerca de 10 minutos.
 
 ## Como repetir
 
-1. `python -m http.server 8765` na raiz do site.
-2. Abrir `/qa/index.html` (cartões e imagens em situações extremas) e rodar `ECAudit.run(document, window)` no console, ou usar `qa/integrity.spec.mjs`.
+1. `cd qa && npm install && npx playwright install chromium`
+2. `npm test` (site no ar) ou, com um servidor local que aceite várias conexões em `127.0.0.1:8765`, `BASE=http://127.0.0.1:8765 npx playwright test`.
+3. `/qa/index.html` mostra os componentes em casos extremos; `ECAudit.run(document, window)` no console roda a mesma auditoria numa página só.

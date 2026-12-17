@@ -26,10 +26,11 @@ async function abrir(page, rota, largura, extra = {}) {
   const erros = [];
   page.on('console', m => { if (m.type() === 'error') erros.push(m.text()); });
   page.on('pageerror', e => erros.push(String(e)));
+  page.on('requestfailed', r => erros.push('requisição falhou: ' + r.url() + ' ' + (r.failure() && r.failure().errorText)));
   await page.emulateMedia({ reducedMotion: extra.reducedMotion || 'reduce' });
   const resp = await page.goto(BASE + rota, { waitUntil: 'networkidle' });
   await page.evaluate(() => { document.querySelectorAll('.rv').forEach(e => e.classList.add('in')); document.querySelectorAll('img[loading=lazy]').forEach(i => i.loading = 'eager'); });
-  await page.evaluate(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))));
+  await page.evaluate(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
   return { resp, erros };
 }
 
