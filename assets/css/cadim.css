@@ -25,7 +25,7 @@
 .cd-btn--p:focus-visible{outline-color:var(--cd-ink)}
 
 /* seções e ritmo: creme, papel, pêssego e cacau se alternam */
-.cd-ch{padding-block:clamp(4.5rem,9vw,8.5rem);scroll-margin-top:7rem}
+.cd-ch{padding-block:clamp(4.5rem,9vw,8.5rem);scroll-margin-top:4rem}
 .cd-ch--cream{background:var(--cd-cream)}.cd-ch--paper{background:var(--cd-paper)}.cd-ch--peach{background:var(--cd-peach)}
 .cd-ch--cocoa{background:var(--cd-cocoa);color:var(--cd-cream);--cd-ink:var(--cd-cream);--cd-ink-2:#DCCBBE;--cd-accent:var(--cd-rose);--cd-line:rgb(248 239 225 / .22)}
 .cd-block{margin-top:clamp(4rem,8vw,7rem);scroll-margin-top:7rem}
@@ -113,7 +113,7 @@
 .cd-decs a:hover{color:var(--cd-cocoa)}
 
 /* imagens com zoom */
-.cd-zoom{all:unset;display:block;cursor:zoom-in;border-radius:var(--cd-r-lg);overflow:hidden;position:relative;box-sizing:border-box}
+.cd-zoom{all:unset;display:block;width:100%;cursor:zoom-in;border-radius:var(--cd-r-lg);overflow:hidden;position:relative;box-sizing:border-box}
 .cd-zoom:focus-visible{outline:3px solid var(--cd-ink);outline-offset:3px}
 .cd-zoom img{width:100%;transition:transform .5s var(--cd-ease)}
 @media(hover:hover){.cd-zoom:hover img{transform:scale(1.025)}}
@@ -249,3 +249,4 @@
 @media (max-width:420px){.cd-poses{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* a pílula quebra em duas linhas abaixo de ~560 px; com raio de 999 px o texto encosta na curva */
 @media (max-width:560px){.cd-demo{border-radius:var(--cd-r-md);padding:.875rem 1rem;align-items:flex-start}}
+.cd-capi-img{width:100%}

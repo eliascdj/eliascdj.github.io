@@ -6,7 +6,7 @@
 .cn a[aria-current="true"]{background:var(--ink);color:var(--ground)}
 .cn-bar{--p:0;display:block;height:2px;margin:.4rem auto 0;width:min(20rem,60%);background:var(--line);border-radius:2px;overflow:hidden}
 .cn-bar i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--p))}
-main section[id]{scroll-margin-top:9rem}
+.cn~section[id]{scroll-margin-top:4rem}
 
 .seg{display:flex;flex-wrap:wrap;gap:.4rem;margin:var(--s-5) 0}
 .seg button{min-height:44px;padding:0 1.1rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-family:inherit;font-weight:500;font-size:var(--step--1);cursor:pointer}
