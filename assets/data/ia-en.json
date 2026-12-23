@@ -1,0 +1,194 @@
+[
+ {
+  "t": "AI in the Product Design process",
+  "x": "Explore, prototype and refine with Product and Engineering. Described in the current role, using Claude and Figma features.",
+  "l": "Professional use",
+  "lim": "Details of current work are not public.",
+  "u": "/en/about.html",
+  "p": "Career"
+ },
+ {
+  "t": "Context engineering",
+  "x": "Writing scope, rules and criteria before asking for any generation. 7 scope and prompt documents in the prototype, counted from the files.",
+  "l": "Own project",
+  "lim": "The count does not measure their quality.",
+  "u": "/en/work/siplac.html",
+  "p": "SIPLAC"
+ },
+ {
+  "t": "Interface generation",
+  "x": "Iterating a prototype by conversation and reviewing each round. 14 messages sent to Figma Make.",
+  "l": "Own project",
+  "lim": "No record of what was accepted or discarded in each round.",
+  "u": "/en/work/siplac.html",
+  "p": "SIPLAC"
+ },
+ {
+  "t": "Creative production with curation",
+  "x": "Speeding up research, calculations, visual variations and development. Brand, website, CRM and Cadim Studio, with human approval of deliveries.",
+  "l": "Own project",
+  "lim": "No proven commercial metric.",
+  "u": "/en/work/cadim-confeitaria.html",
+  "p": "Cadim Confeitaria"
+ },
+ {
+  "t": "AI-assisted service with human review",
+  "x": "Reply script on WhatsApp, with a person checking. Described in the case operation.",
+  "l": "Own project",
+  "lim": "No measurement of response time or satisfaction.",
+  "u": "/en/work/cadim-confeitaria.html",
+  "p": "Cadim Confeitaria"
+ },
+ {
+  "t": "AI experience design",
+  "x": "The suggestion stays apart from the text: replace, regenerate or discard. Rule and screen in the retrospective evolution of the case.",
+  "l": "Own project",
+  "lim": "Proposal not tested with users.",
+  "u": "/en/work/siplac.html#interacoes",
+  "p": "SIPLAC"
+ },
+ {
+  "t": "AI-assisted product reconstruction",
+  "x": "Gathering documents and screens, separating fact from inference and redrawing. Recreation and evolution labelled as made in 2026.",
+  "l": "Working experiment",
+  "lim": "Not delivered to the clients.",
+  "u": "/en/work/sicoob-vgbl.html",
+  "p": "Sicoob VGBL"
+ },
+ {
+  "t": "AI-assisted development",
+  "x": "Requirements, design system, interface, code and tests in one loop. Human direction, assisted execution: published tokens, components and tests.",
+  "l": "Working experiment",
+  "lim": "A personal project, without users at scale.",
+  "u": "/en/design-system.html",
+  "p": "This site"
+ },
+ {
+  "t": "Artificial intelligence foundations",
+  "x": "Technology degree and postgraduate study in progress. Gran Faculdade, since March 2026.",
+  "l": "Studying",
+  "lim": "Not completed yet.",
+  "u": "/en/about.html",
+  "p": "Education"
+ },
+ {
+  "t": "Knowledge retrieval (RAG and embeddings)",
+  "x": "The search on this page matches words, without embeddings. No published application with embeddings.",
+  "l": "Following",
+  "lim": "Not presented as a practised skill.",
+  "u": "#busca",
+  "p": "Portfolio search"
+ },
+ {
+  "t": "Context engineering",
+  "x": "A model without context answers generically. Scope and rules written before generating.",
+  "l": "Use",
+  "lim": "Too much context also hurts.",
+  "u": "#r-context",
+  "p": "Radar"
+ },
+ {
+  "t": "Coding agents",
+  "x": "Slow loops between design and implementation. Building and testing this portfolio.",
+  "l": "Use",
+  "lim": "Every result needs review and testing.",
+  "u": "#r-coding",
+  "p": "Radar"
+ },
+ {
+  "t": "Reusable skills",
+  "x": "Repeating the same instructions on every task. Reusable standards, such as Cadim's content rules.",
+  "l": "Use",
+  "lim": "Instructions age and need upkeep.",
+  "u": "#r-skills",
+  "p": "Radar"
+ },
+ {
+  "t": "Model Context Protocol",
+  "x": "Every tool needing its own integration. Connecting the assistant to design tools.",
+  "l": "Trial",
+  "lim": "Each connection widens what must be protected.",
+  "u": "#r-mcp",
+  "p": "Radar"
+ },
+ {
+  "t": "Figma MCP server",
+  "x": "Information lost between design and code. SIPLAC and Sicoob reconstruction in Figma.",
+  "l": "Trial",
+  "lim": "Results need visual checking.",
+  "u": "#r-figma",
+  "p": "Radar"
+ },
+ {
+  "t": "Human-AI interaction guidelines",
+  "x": "AI interfaces that blur control and expectation. Criteria in the Lab's heuristic auditor.",
+  "l": "Trial",
+  "lim": "A guideline does not replace testing with people.",
+  "u": "#r-hai",
+  "p": "Radar"
+ },
+ {
+  "t": "Response evaluation",
+  "x": "Not knowing whether the system got better or worse. Case sets and criteria before changing.",
+  "l": "Study",
+  "lim": "One score does not cover every risk.",
+  "u": "#r-eval",
+  "p": "Radar"
+ },
+ {
+  "t": "RAG",
+  "x": "Answers not grounded in documents. Querying product knowledge bases.",
+  "l": "Study",
+  "lim": "Poor retrieval gives poor answers.",
+  "u": "#r-rag",
+  "p": "Radar"
+ },
+ {
+  "t": "Tool use",
+  "x": "A model that only writes and cannot act. Flows where the agent queries and acts.",
+  "l": "Study",
+  "lim": "Actions need permission and confirmation.",
+  "u": "#r-tools",
+  "p": "Radar"
+ },
+ {
+  "t": "Copilot Studio and Power Platform",
+  "x": "Automation far from the company environment. Prototypes in the Microsoft ecosystem.",
+  "l": "Study",
+  "lim": "Depends on licences and governance.",
+  "u": "#r-copilot",
+  "p": "Radar"
+ },
+ {
+  "t": "Computer-use agents",
+  "x": "Tasks in systems without an API. Assisted interface testing.",
+  "l": "Follow",
+  "lim": "High risk on irreversible actions.",
+  "u": "#r-computer",
+  "p": "Radar"
+ },
+ {
+  "t": "Small and on-device models",
+  "x": "Cost, latency and privacy. Simple features without sending data.",
+  "l": "Follow",
+  "lim": "Lower capability.",
+  "u": "#r-small",
+  "p": "Radar"
+ },
+ {
+  "t": "Security risks (OWASP)",
+  "x": "Prompt injection and data leaks. A checklist when designing agents.",
+  "l": "Follow",
+  "lim": "Does not guarantee security on its own.",
+  "u": "#r-owasp",
+  "p": "Radar"
+ },
+ {
+  "t": "Regulation: Brazil and the EU",
+  "x": "Obligations that change product design. Following the Brazilian bill and the AI Act.",
+  "l": "Follow",
+  "lim": "Still changing; this is not legal advice.",
+  "u": "#r-aiact",
+  "p": "Radar"
+ }
+]

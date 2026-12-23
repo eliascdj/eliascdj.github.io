@@ -217,3 +217,17 @@ html[lang^="en"] .contact-actions::before{content:"Direct contact"}
 .contact .contact-actions :focus-visible{outline-color:var(--accent-primary)}
 @media (min-width:901px){.contact-grid>div:first-child{grid-column:1 / span 7}.contact-actions{grid-column:8 / -1}}
 @media (max-width:520px){.contact-actions{grid-template-columns:minmax(0,1fr);padding:var(--pad-card)}.contact .contact-actions .btn--text{justify-self:start}}
+
+/* correções da auditoria de 23/12/2026 */
+@media (min-width:901px){.ds-hero .lede{max-inline-size:min(58ch,56%)}}
+@media (max-width:900px){.ds-hero-art{display:none}}
+.ds-sw{grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr))}
+
+.ia-more{margin-top:var(--sp-8)}
+
+/* Lab no celular: contagem por severidade em linhas, não em grade desigual */
+@media (max-width:600px){
+  .tool .summary{grid-template-columns:minmax(0,1fr);gap:var(--sp-2)}
+  .tool .summary div{display:flex;align-items:baseline;gap:var(--sp-4);padding:var(--sp-3) var(--sp-4)}
+  .tool .summary b{min-inline-size:2ch}
+}

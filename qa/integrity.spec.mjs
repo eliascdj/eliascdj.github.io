@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 const BASE = process.env.BASE || 'https://eliascandido.dpdns.org';
 const audit = readFileSync(new URL('./audit.js', import.meta.url), 'utf8');
 
-const ROTAS = ['/', '/sobre.html', '/lab.html', '/design-system.html', '/404.html',
+const ROTAS = ['/', '/sobre.html', '/lab.html', '/design-system.html', '/404.html', '/ia.html', '/en/ai.html',
   '/work/app-anjo.html', '/work/cadim-confeitaria.html', '/work/correios.html', '/work/fiscaliza-sp.html',
   '/work/personas-grupo-primo.html', '/work/sicoob-vgbl.html', '/work/siplac.html', '/work/sitelaccess.html', '/work/sitelpass.html',
   '/en/', '/en/about.html', '/en/lab.html', '/en/design-system.html',

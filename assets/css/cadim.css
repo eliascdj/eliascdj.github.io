@@ -1,5 +1,9 @@
 /* Case Cadim Confeitaria. Direção de arte da Cadim dentro do site: tokens com escopo em .cadim.
    O cabeçalho, o rodapé e o lightbox seguem a linguagem do site (menta); aqui dentro valem goiaba, creme e cacau. */
+/* fontes provisórias com a mesma largura das definitivas: evitam o salto na troca */
+@font-face{font-family:"Cadim Serif Fallback";src:local("Georgia");font-style:normal;size-adjust:94%}
+@font-face{font-family:"Cadim Serif Fallback";src:local("Georgia Italic"),local("Georgia-Italic");font-style:italic;size-adjust:75%}
+@font-face{font-family:"Cadim Sans Fallback";src:local("Arial");size-adjust:104.9%}
 @font-face{font-family:"Fraunces";src:url("/assets/fonts/Fraunces-Italic-var.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
 @font-face{font-family:"DM Sans";src:url("/assets/fonts/DMSans-var.woff2") format("woff2");font-weight:100 1000;font-style:normal;font-display:swap}
 
@@ -7,7 +11,7 @@
   --cd-guava:#A73449;--cd-cream:#F8EFE1;--cd-paper:#FFFBF4;--cd-peach:#F3E4D3;--cd-plate:#EEDCC8;--cd-cocoa:#392821;--cd-rose:#F2B7A8;--cd-coral:#D35A50;
   --cd-ink:var(--cd-cocoa);--cd-ink-2:#5B4A42;--cd-bg:var(--cd-cream);--cd-accent:var(--cd-guava);--cd-line:rgb(57 40 33 / .16);
   --cd-r-sm:12px;--cd-r-md:16px;--cd-r-lg:24px;--cd-r-xl:32px;
-  --cd-serif:"Fraunces",Georgia,"Times New Roman",serif;--cd-sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cd-serif:"Fraunces","Cadim Serif Fallback",Georgia,"Times New Roman",serif;--cd-sans:"DM Sans","Cadim Sans Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
   --cd-ease:cubic-bezier(.2,.7,.2,1);
   background:var(--cd-cream);color:var(--cd-ink);font-family:var(--cd-sans);font-size:1.0625rem;line-height:1.6;
   -webkit-font-smoothing:antialiased;overflow-x:clip}

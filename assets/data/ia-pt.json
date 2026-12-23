@@ -1,0 +1,194 @@
+[
+ {
+  "t": "IA no processo de Product Design",
+  "x": "Explorar, prototipar e refinar com Produto e Engenharia. Descrito na experiência atual, com Claude e recursos do Figma.",
+  "l": "Aplicação profissional",
+  "lim": "Detalhes do trabalho atual não são públicos.",
+  "u": "/sobre.html",
+  "p": "Trajetória"
+ },
+ {
+  "t": "Engenharia de contexto",
+  "x": "Escrever escopo, regras e critérios antes de pedir qualquer geração. 7 documentos de escopo e prompt no protótipo, contados nos arquivos.",
+  "l": "Projeto autoral",
+  "lim": "A contagem não mede a qualidade dos documentos.",
+  "u": "/work/siplac.html",
+  "p": "SIPLAC"
+ },
+ {
+  "t": "Geração de interfaces",
+  "x": "Iterar um protótipo por conversa e revisar cada rodada. 14 mensagens enviadas ao Figma Make.",
+  "l": "Projeto autoral",
+  "lim": "Não há registro do que foi aceito ou descartado em cada rodada.",
+  "u": "/work/siplac.html",
+  "p": "SIPLAC"
+ },
+ {
+  "t": "Produção criativa com curadoria",
+  "x": "Acelerar pesquisa, cálculos, variações visuais e desenvolvimento. Marca, site, CRM e o Cadim Studio, com aprovação humana das entregas.",
+  "l": "Projeto autoral",
+  "lim": "Sem métrica comercial comprovada.",
+  "u": "/work/cadim-confeitaria.html",
+  "p": "Cadim Confeitaria"
+ },
+ {
+  "t": "Atendimento com IA e revisão humana",
+  "x": "Roteiro de respostas no WhatsApp, com a pessoa conferindo. Descrito na operação do case.",
+  "l": "Projeto autoral",
+  "lim": "Não há medição de tempo de resposta ou satisfação.",
+  "u": "/work/cadim-confeitaria.html",
+  "p": "Cadim Confeitaria"
+ },
+ {
+  "t": "Design de experiências com IA",
+  "x": "A sugestão fica separada do texto: substituir, gerar outra ou descartar. Regra e tela na evolução retrospectiva do case.",
+  "l": "Projeto autoral",
+  "lim": "Proposta não testada com usuários.",
+  "u": "/work/siplac.html#interacoes",
+  "p": "SIPLAC"
+ },
+ {
+  "t": "Reconstrução de produto assistida por IA",
+  "x": "Juntar documentos e telas, separar fato de inferência e redesenhar. Recriação e evolução identificadas como feitas em 2026.",
+  "l": "Experimentação funcional",
+  "lim": "Não foi entregue aos clientes.",
+  "u": "/work/sicoob-vgbl.html",
+  "p": "Sicoob VGBL"
+ },
+ {
+  "t": "Desenvolvimento assistido por IA",
+  "x": "Requisitos, design system, interface, código e testes no mesmo ciclo. Direção humana, execução assistida: tokens, componentes e testes publicados.",
+  "l": "Experimentação funcional",
+  "lim": "É um projeto pessoal, sem usuários em escala.",
+  "u": "/design-system.html",
+  "p": "Este site"
+ },
+ {
+  "t": "Fundamentos de inteligência artificial",
+  "x": "Tecnólogo e pós-graduação em andamento. Gran Faculdade, desde março de 2026.",
+  "l": "Em estudo",
+  "lim": "Ainda não concluído.",
+  "u": "/sobre.html",
+  "p": "Formação"
+ },
+ {
+  "t": "Recuperação de conhecimento (RAG e embeddings)",
+  "x": "A busca desta página usa palavras, sem embeddings. Nenhuma aplicação com embeddings publicada.",
+  "l": "Acompanho",
+  "lim": "Não apresento como competência praticada.",
+  "u": "#busca",
+  "p": "Busca do portfólio"
+ },
+ {
+  "t": "Engenharia de contexto",
+  "x": "Modelo sem contexto responde de forma genérica. Escopo e regras escritas antes de gerar.",
+  "l": "Uso",
+  "lim": "Contexto demais também atrapalha.",
+  "u": "#r-context",
+  "p": "Radar"
+ },
+ {
+  "t": "Agentes de código",
+  "x": "Ciclos lentos entre desenho e implementação. Construção e teste deste portfólio.",
+  "l": "Uso",
+  "lim": "Todo resultado precisa de revisão e teste.",
+  "u": "#r-coding",
+  "p": "Radar"
+ },
+ {
+  "t": "Skills reutilizáveis",
+  "x": "Repetir as mesmas instruções a cada tarefa. Padrões reutilizáveis, como os do conteúdo da Cadim.",
+  "l": "Uso",
+  "lim": "Instruções envelhecem e precisam de manutenção.",
+  "u": "#r-skills",
+  "p": "Radar"
+ },
+ {
+  "t": "Model Context Protocol",
+  "x": "Cada ferramenta exigir uma integração própria. Ligar o assistente a ferramentas de design.",
+  "l": "Experimento",
+  "lim": "Cada conexão amplia o que precisa ser protegido.",
+  "u": "#r-mcp",
+  "p": "Radar"
+ },
+ {
+  "t": "Servidor MCP do Figma",
+  "x": "Perda de informação entre design e código. Reconstrução do SIPLAC e do Sicoob no Figma.",
+  "l": "Experimento",
+  "lim": "O resultado exige conferência visual.",
+  "u": "#r-figma",
+  "p": "Radar"
+ },
+ {
+  "t": "Diretrizes de interação humano-IA",
+  "x": "Interfaces de IA que confundem controle e expectativa. Critérios do auditor heurístico no Lab.",
+  "l": "Experimento",
+  "lim": "Diretriz não substitui teste com pessoas.",
+  "u": "#r-hai",
+  "p": "Radar"
+ },
+ {
+  "t": "Avaliação de respostas",
+  "x": "Não saber se o sistema melhorou ou piorou. Conjuntos de casos e critérios antes de mudar.",
+  "l": "Estudo",
+  "lim": "Uma nota não cobre todos os riscos.",
+  "u": "#r-eval",
+  "p": "Radar"
+ },
+ {
+  "t": "RAG",
+  "x": "Resposta sem base nos documentos. Consulta a bases de conhecimento de produto.",
+  "l": "Estudo",
+  "lim": "Recuperação ruim gera resposta ruim.",
+  "u": "#r-rag",
+  "p": "Radar"
+ },
+ {
+  "t": "Chamada de ferramentas",
+  "x": "Modelo que só escreve, sem agir. Fluxos em que o agente consulta e executa.",
+  "l": "Estudo",
+  "lim": "Ações precisam de permissão e confirmação.",
+  "u": "#r-tools",
+  "p": "Radar"
+ },
+ {
+  "t": "Copilot Studio e Power Platform",
+  "x": "Automação distante do ambiente da empresa. Protótipos no ecossistema Microsoft.",
+  "l": "Estudo",
+  "lim": "Depende de licenças e governança.",
+  "u": "#r-copilot",
+  "p": "Radar"
+ },
+ {
+  "t": "Agentes que usam o computador",
+  "x": "Tarefas em sistemas sem API. Testes assistidos de interface.",
+  "l": "Acompanho",
+  "lim": "Risco alto em ações irreversíveis.",
+  "u": "#r-computer",
+  "p": "Radar"
+ },
+ {
+  "t": "Modelos pequenos e no dispositivo",
+  "x": "Custo, latência e privacidade. Funções simples sem enviar dados.",
+  "l": "Acompanho",
+  "lim": "Capacidade menor.",
+  "u": "#r-small",
+  "p": "Radar"
+ },
+ {
+  "t": "Riscos de segurança (OWASP)",
+  "x": "Injeção de instruções e vazamento de dados. Lista de verificação ao desenhar agentes.",
+  "l": "Acompanho",
+  "lim": "Não garante segurança sozinha.",
+  "u": "#r-owasp",
+  "p": "Radar"
+ },
+ {
+  "t": "Regulação: Brasil e União Europeia",
+  "x": "Obrigações que mudam o desenho do produto. Acompanhar o projeto de lei e o AI Act.",
+  "l": "Acompanho",
+  "lim": "Texto em mudança; não é parecer jurídico.",
+  "u": "#r-aiact",
+  "p": "Radar"
+ }
+]

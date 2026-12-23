@@ -5,7 +5,7 @@ const BASE = process.env.BASE || 'https://eliascandido.dpdns.org';
 const PT = ['/', '/sobre.html', '/lab.html', '/design-system.html', '/404.html',
   '/work/app-anjo.html', '/work/cadim-confeitaria.html', '/work/correios.html', '/work/fiscaliza-sp.html',
   '/work/personas-grupo-primo.html', '/work/sicoob-vgbl.html', '/work/siplac.html', '/work/sitelaccess.html', '/work/sitelpass.html'];
-const ROTAS = [...PT, ...PT.filter(r => r !== '/404.html').map(r => '/en' + (r === '/' ? '/' : r.replace('/sobre.html', '/about.html')))];
+const ROTAS = [...PT, ...PT.filter(r => r !== '/404.html').map(r => '/en' + (r === '/' ? '/' : r.replace('/sobre.html', '/about.html').replace('/ia.html', '/ai.html')))];
 
 async function assentar(page) {
   // a rolagem suave do site ainda corre logo após o foco; mede só depois que parar
