@@ -163,7 +163,7 @@ var lb=$("#lb");
 if(lb&&lb.showModal){
   var li_=$("#lb-img"),cap=$("#lb-cap"),cur=null,list=[];
   function visible(){var ul=cur&&cur.closest("ul");return $$("[data-lb]",ul).filter(function(b){return !b.closest("li").hidden})}
-  function show(b){cur=b;li_.src=b.getAttribute("data-full");li_.alt=($("img",b)||{}).alt||"";cap.textContent=b.getAttribute("data-cap")||""}
+  function show(b){cur=b;var m=$("source",b);li_.src=m&&matchMedia(m.media).matches?m.getAttribute("srcset"):b.getAttribute("data-full");li_.alt=($("img",b)||{}).alt||"";cap.textContent=b.getAttribute("data-cap")||""}
   function step(n){list=visible();var i=list.indexOf(cur);show(list[(i+n+list.length)%list.length])}
   var last=null;
   d.addEventListener("click",function(e){var b=e.target.closest("[data-lb]");if(!b)return;last=b;show(b);lb.showModal();$("#lb-x").focus()});
