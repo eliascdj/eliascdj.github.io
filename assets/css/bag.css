@@ -12,6 +12,4 @@
 .bag-q output{min-width:1.5rem;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .bag-msg{white-space:pre-wrap;margin:0;padding:1rem;border-radius:var(--cd-r-md) var(--cd-r-md) 4px var(--cd-r-md);background:var(--cd-cream);min-height:9rem;font:400 1rem/1.5 var(--cd-sans)}
 .bag-note{font-size:.875rem;color:var(--cd-ink-2);margin:.75rem 0 0}
-.rl-grid[hidden],.rl [hidden]{display:none!important}
 body .cd-nav{top:5rem}
-@media(max-width:700px){.ba-panel .seg button,.rl .seg button{padding:0 .85rem}}

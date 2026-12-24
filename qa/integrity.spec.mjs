@@ -47,6 +47,8 @@ for (const rota of ROTAS) {
       // variáveis definidas por JS/inline por elemento e usadas com fallback
       const permitidas = ['--case-h', '--d', '--x', '--y', '--w', '--run', '--px', '--py'];
       expect(vars.filter(v => !permitidas.includes(v)), 'variáveis CSS sem definição').toEqual([]);
+      const visiveis = await page.evaluate(() => [...document.querySelectorAll('[hidden]')].filter(e => getComputedStyle(e).display !== 'none').map(e => e.tagName + '#' + e.id + '.' + e.className));
+      expect(visiveis, 'elementos com hidden que continuam visíveis').toEqual([]);
       expect(erros, 'erros de console').toEqual([]);
     });
   }

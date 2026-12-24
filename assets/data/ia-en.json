@@ -190,5 +190,45 @@
   "lim": "Still changing; this is not legal advice.",
   "u": "#r-aiact",
   "p": "Radar"
+ },
+ {
+  "t": "Research",
+  "x": "Transcript: Loose quotes, with personal data removed. Evidence: Each excerpt keeps its source. Patterns: AI groups them; I check the groups. Hypotheses: What has no source is marked as a hypothesis. Decision: The decision and the responsibility are mine. The flow I follow in research and documentation.",
+  "l": "Workflow",
+  "lim": "Describes the method, not a measured result.",
+  "u": "/en/#como",
+  "p": "Flow"
+ },
+ {
+  "t": "Product",
+  "x": "Problem: What the person needs to complete. Discovery: Documents, screens and rules gathered. Requirements: Organised, with contradictions flagged. Priority: Mandatory items come first. Hypotheses: Inferences stay labelled. Used in the SIPLAC reconstruction.",
+  "l": "Workflow",
+  "lim": "Describes the method, not a measured result.",
+  "u": "/en/work/siplac.html",
+  "p": "Flow"
+ },
+ {
+  "t": "Design Engineering",
+  "x": "Requirements: Criteria written before the code. Design System: Tokens and components as a contract. Interface: Layout reviewed in the browser. Code: HTML, CSS and JavaScript, no framework. Tests: Widths, keyboard and accessibility automated. Used to build this site.",
+  "l": "Workflow",
+  "lim": "Describes the method, not a measured result.",
+  "u": "/en/design-system.html",
+  "p": "Flow"
+ },
+ {
+  "t": "Knowledge",
+  "x": "Documents: The public content of the portfolio. Structure: Skill, project, evidence and limit. Index: Words of each record, in the browser. Retrieval: The question is matched against the records. Sourced answer: No record, no answer. Shown in the search on this page.",
+  "l": "Workflow",
+  "lim": "Describes the method, not a measured result.",
+  "u": "#busca",
+  "p": "Flow"
+ },
+ {
+  "t": "Creative",
+  "x": "Brief: Brand, audience and occasion. Direction: Layout and voice rules. Generation: Variations with the official files. Curation: Off-brand work is removed. Refinement: Audit of contrast, safe area and mascot. Used at Cadim.",
+  "l": "Workflow",
+  "lim": "Describes the method, not a measured result.",
+  "u": "/en/work/cadim-confeitaria.html",
+  "p": "Flow"
  }
 ]

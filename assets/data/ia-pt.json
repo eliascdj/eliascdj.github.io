@@ -190,5 +190,45 @@
   "lim": "Texto em mudança; não é parecer jurídico.",
   "u": "#r-aiact",
   "p": "Radar"
+ },
+ {
+  "t": "Pesquisa",
+  "x": "Transcrição: Falas soltas, sem dados pessoais. Evidências: Cada trecho guarda de onde veio. Padrões: A IA agrupa; eu confiro os grupos. Hipóteses: O que não tem fonte fica marcado como hipótese. Decisão: A decisão e a responsabilidade são minhas. Fluxo que sigo em pesquisa e documentação.",
+  "l": "Fluxo de trabalho",
+  "lim": "Descreve o método, não um resultado medido.",
+  "u": "/#como",
+  "p": "Fluxo"
+ },
+ {
+  "t": "Produto",
+  "x": "Problema: O que a pessoa precisa concluir. Discovery: Documentos, telas e regras reunidos. Requisitos: Organizados, com contradições apontadas. Priorização: O que é obrigatório vem primeiro. Hipóteses: Inferências ficam identificadas. Usado na reconstrução do SIPLAC.",
+  "l": "Fluxo de trabalho",
+  "lim": "Descreve o método, não um resultado medido.",
+  "u": "/work/siplac.html",
+  "p": "Fluxo"
+ },
+ {
+  "t": "Design Engineering",
+  "x": "Requisitos: Critérios escritos antes do código. Design System: Tokens e componentes como contrato. Interface: Composição revisada no navegador. Código: HTML, CSS e JavaScript sem framework. Testes: Larguras, teclado e acessibilidade automatizados. Usado para construir este site.",
+  "l": "Fluxo de trabalho",
+  "lim": "Descreve o método, não um resultado medido.",
+  "u": "/design-system.html",
+  "p": "Fluxo"
+ },
+ {
+  "t": "Conhecimento",
+  "x": "Documentos: O conteúdo público do portfólio. Estrutura: Competência, projeto, evidência e limite. Índice: Palavras de cada registro, no navegador. Recuperação: A pergunta é comparada com os registros. Resposta com fonte: Sem registro, sem resposta. Demonstrado na busca desta página.",
+  "l": "Fluxo de trabalho",
+  "lim": "Descreve o método, não um resultado medido.",
+  "u": "#busca",
+  "p": "Fluxo"
+ },
+ {
+  "t": "Criação",
+  "x": "Briefing: Marca, público e ocasião. Direção: Regras de layout e de voz. Geração: Variações com os arquivos oficiais. Curadoria: Sai o que foge da marca. Refinamento: Auditoria de contraste, área segura e mascote. Usado na Cadim.",
+  "l": "Fluxo de trabalho",
+  "lim": "Descreve o método, não um resultado medido.",
+  "u": "/work/cadim-confeitaria.html",
+  "p": "Fluxo"
  }
 ]
