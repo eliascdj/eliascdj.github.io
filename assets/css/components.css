@@ -284,7 +284,7 @@ html:not(.js) .rail-tabs{display:none}html:not(.js) .rail-panel[hidden]{display:
 @media (prefers-reduced-motion:no-preference){.js .pc{opacity:1}}
 
 /* ================================================================ microinterações nas linhas do índice */
-.row .row-t{display:inline-flex;align-items:center;gap:.5rem;transition:transform var(--dur-moderate) var(--spring-controlled),color var(--dur-fast)}
+.row .row-t{display:block;text-wrap:balance;transition:transform var(--dur-moderate) var(--spring-controlled),color var(--dur-fast)}
 .row::after{content:"";position:absolute;inset-inline-start:0;inset-block-end:-1px;inset-inline-end:0;block-size:2px;background:var(--accent-primary);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-moderate) var(--ease-entrance)}
 @media (hover:hover){.row:hover .row-t{transform:translateX(var(--s-2));color:var(--accent-primary)}.row:hover::after{transform:scaleX(1)}.row:hover .row-th img{transform:scale(1.04)}}
 .row:focus-visible::after{transform:scaleX(1)}

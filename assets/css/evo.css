@@ -71,3 +71,11 @@
 .proto-name{font:var(--w-display) var(--step-2)/1.1 var(--f-display);min-height:2.2em}
 .proto-row{display:flex;flex-wrap:wrap;gap:var(--s-2)}
 .proto-note{font-size:var(--step--1);color:var(--text-secondary);max-width:48ch}
+
+/* palavras inteiras: quebra no meio só quando a palavra não cabe na linha */
+.btn,.flow li,.flow b,.summary div,.scen div,.edu .when{overflow-wrap:break-word;word-break:normal;hyphens:manual}
+.edu li{flex-wrap:wrap;row-gap:var(--s-2)}
+.edu .when{white-space:normal;max-width:100%}
+td .btn,td .btn span{white-space:nowrap}
+@media (min-width:1101px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}.flow li{min-height:0}.flow li:last-child{grid-column:span 2}}
+.summary{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}

@@ -23,7 +23,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .lede.big{max-width:58ch}
 .body{max-width:64ch;color:var(--ink-2);text-wrap:pretty}
 .small{font-size:var(--step--1);color:var(--muted)}
-.tag{display:inline-block;font-size:var(--step--1);color:var(--accent);margin-left:.5rem}
+.row .tag{display:block;width:max-content;margin:var(--s-2) 0 0;font-family:var(--f-text);line-height:1.4}
+.tag{display:inline-block;white-space:nowrap;font-size:var(--step--1);color:var(--accent);margin-left:.5rem}
 .flag{margin-top:var(--s-5);padding:var(--s-4) var(--s-5);background:var(--surface);color:var(--ink);max-width:60ch}
 
 
@@ -107,7 +108,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .row:hover{background:var(--surface)}
 .row-t{font:var(--w-display) var(--step-2)/1.05 var(--f-display)}
 .row-k,.row-s,.row-y{font-size:var(--step--1);color:var(--ink-2)}
-.row-th{height:64px}.row-th img{height:64px;width:auto;margin-left:auto;object-fit:cover;border-radius:var(--radius)}
+.row-th{height:72px;width:100%}.row-th img{display:block;width:100%;height:72px;object-fit:cover;object-position:50% 0;border-radius:var(--radius)}
 @media (max-width:900px){.row{grid-template-columns:1fr auto;gap:var(--s-2) var(--s-4)}.row-k,.row-s{grid-column:1 / -1}.row-th{display:none}.row-t{font-size:var(--step-2)}}
 
 /* anatomia */
@@ -395,7 +396,7 @@ dialog[open]{display:flex;flex-direction:column;gap:var(--s-4);align-items:cente
 
 /* ---- rodada 4: metadados do caso, índice e verificador de contraste ---- */
 .feat-text .cmeta{font-size:var(--step--1);color:var(--muted);margin:calc(var(--s-1) * -1) 0 var(--s-3);max-width:none;border:0;padding:0}
-@media (min-width:901px){.row{grid-template-columns:3fr 2.4fr 4fr 7rem 7rem}}
+@media (min-width:901px){.row{grid-template-columns:minmax(0,3fr) minmax(0,2.4fr) minmax(0,4fr) 7rem 7rem}}
 .row>*{min-width:0}
 .row-k small,.row-y small{display:block;margin-top:2px;font-size:.8125rem;color:var(--muted)}
 .row-y{text-align:right}
@@ -437,7 +438,7 @@ dialog[open]{display:flex;flex-direction:column;gap:var(--s-4);align-items:cente
 .meta dd,.heur h3,.heur .d,.edu .when{overflow-wrap:anywhere}.heur section{min-width:0}
 @media (max-width:560px){.edu li>*{min-width:0}}
 .summary div,.scen div{min-width:0;overflow-wrap:anywhere}.tool .grid{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
-h1,h2,h3,h4,.display,.h2,.h3,.h4,.lede,.row-t,.cn{overflow-wrap:anywhere}
+h1,h2,h3,h4,.display,.h2,.h3,.h4,.lede,.row-t,.cn{overflow-wrap:break-word}
 
 .abs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:var(--s-8) var(--s-6);margin-top:var(--s-6)}
 .ab{display:flex;flex-direction:column;gap:var(--s-3)}
@@ -446,3 +447,5 @@ h1,h2,h3,h4,.display,.h2,.h3,.h4,.lede,.row-t,.cn{overflow-wrap:anywhere}
 .ab img{width:100%;height:auto;border-radius:var(--radius)}
 .ab figcaption{font-size:var(--step--1);color:var(--text-secondary)}
 .ab p{color:var(--text-secondary);max-width:52ch}
+
+.row .row-th:empty{background:radial-gradient(circle,var(--line) 1.5px,transparent 2px) 0 0/12px 12px,var(--bg-secondary);border-radius:var(--r-md)}

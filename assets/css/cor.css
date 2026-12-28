@@ -1,0 +1,44 @@
+/* case Correios: recriação interativa do conceito (2026) */
+.cor{--cor-y:#ffd400;--cor-b:#0b3d91;--cor-ink:#14213d;--cor-sub:#4a5670;--cor-bg:#fff;--cor-soft:#f3f5fa;--cor-line:#c9d0de}
+.cor-win{margin-top:var(--s-6);border-radius:var(--r-xl);overflow:clip;background:var(--cor-bg);color:var(--cor-ink);box-shadow:0 30px 70px rgb(0 0 0 / .45),0 0 90px rgb(255 212 0 / .14)}
+.cor-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-3);padding:var(--s-4) var(--s-6);background:var(--cor-y);font-weight:700}
+.cor-top small{font-weight:500}
+.cor-body{padding:var(--s-6);display:grid;gap:var(--s-5)}
+.cor-q{font:var(--w-display) var(--step-2)/1.15 var(--f-display);color:var(--cor-b);text-wrap:balance}
+.cor-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:var(--s-3)}
+.cor-tabs button{min-height:64px;padding:var(--s-3) var(--s-4);text-align:left;font:inherit;font-weight:700;color:var(--cor-ink);background:var(--cor-soft);border:2px solid transparent;border-radius:var(--r-lg);cursor:pointer;transition:background-color .2s,border-color .2s,translate .2s}
+.cor-tabs button small{display:block;font-weight:400;color:var(--cor-sub)}
+.cor-tabs button:hover{translate:0 -2px}
+.cor-tabs button[aria-selected=true]{background:#fff6c2;border-color:var(--cor-b)}
+.cor button:focus-visible,.cor input:focus-visible,.cor select:focus-visible{outline:3px solid var(--cor-b);outline-offset:2px}
+.cor-form{display:flex;flex-wrap:wrap;gap:var(--s-4);align-items:flex-end}
+.cor-f{display:grid;gap:var(--s-1);flex:1 1 12rem;min-width:0;font-size:var(--step--1);font-weight:700}
+.cor-f input,.cor-f select{width:100%;min-height:48px;padding:0 var(--s-4);font:inherit;font-weight:400;font-size:1rem;color:var(--cor-ink);background:#fff;border:1px solid #66718a;border-radius:var(--r-md)}
+.cor-go{min-height:48px;padding:0 var(--s-6);font:inherit;font-weight:700;color:#fff;background:var(--cor-b);border:0;border-radius:var(--r-md);cursor:pointer}
+.cor-out{min-height:11rem;padding:var(--s-5);background:var(--cor-soft);border-radius:var(--r-lg)}
+.cor-out p{color:var(--cor-sub)}.cor-out b{color:var(--cor-ink)}
+.cor-steps{list-style:none;margin:var(--s-4) 0 0;padding:0;display:grid;gap:var(--s-3)}
+.cor-steps li{display:grid;grid-template-columns:20px 1fr;gap:var(--s-3);align-items:start}
+.cor-steps li::before{content:"";width:14px;height:14px;margin-top:6px;border-radius:50%;border:3px solid var(--cor-line);background:#fff}
+.cor-steps li.ok::before{border-color:var(--cor-b);background:var(--cor-b)}
+.cor-steps li.now::before{border-color:var(--cor-b);background:var(--cor-y)}
+.cor-note{font-size:var(--step--1);color:var(--text-secondary);margin-top:var(--s-4);max-width:70ch}
+.cor [hidden]{display:none!important}
+/* antes e depois do princípio */
+.cor-ia{display:grid;gap:var(--s-5);margin-top:var(--s-6)}
+@media (min-width:860px){.cor-ia{grid-template-columns:1fr 1fr}}
+.cor-ia>div{padding:var(--s-6);border-radius:var(--r-xl);background:var(--bg-secondary);border:1px solid var(--line)}
+.cor-ia>div:last-child{border-color:#ffd400}
+.cor-ia ul{list-style:none;margin:var(--s-4) 0 0;padding:0;display:grid;gap:var(--s-2)}
+.cor-ia li{padding:var(--s-3) var(--s-4);border-radius:var(--r-md);background:var(--bg-primary)}
+/* anatomia da home original */
+.cor-an{display:grid;gap:var(--s-6);margin-top:var(--s-6);align-items:start}
+@media (min-width:860px){.cor-an{grid-template-columns:18rem minmax(0,1fr)}}
+.cor-an-nav{display:grid;gap:var(--s-2)}
+.cor-an-nav button{min-height:48px;padding:var(--s-2) var(--s-4);text-align:left;font:inherit;color:var(--text-primary);background:transparent;border:1px solid var(--line);border-radius:var(--r-md);cursor:pointer}
+.cor-an-nav button[aria-pressed=true]{background:#ffd400;border-color:#ffd400;color:#14213d;font-weight:700}
+.cor-an-txt{margin-top:var(--s-4);color:var(--text-secondary);min-height:5em}
+.cor-view{height:34rem;overflow:auto;border-radius:var(--r-xl);background:#222;scroll-behavior:smooth;max-width:44rem}
+.cor-view img{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){.cor-view{scroll-behavior:auto}.cor-tabs button:hover{translate:none}}
+@media (max-width:640px){.cor-body{padding:var(--s-4)}.cor-go{width:100%}.cor-view{height:26rem}}
