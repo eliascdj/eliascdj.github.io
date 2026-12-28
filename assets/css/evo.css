@@ -1,0 +1,73 @@
+/* evolução 2026-12: cor por projeto, movimento ligado à rolagem, índice de capítulos e protótipo navegável */
+@property --amb-h{syntax:"<number>";inherits:true;initial-value:170}
+
+/* cor ambiente: um halo discreto que assume o matiz do projeto em vista */
+.has-amb::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60vmax 45vmax at 88% 8%,oklch(.48 .11 var(--amb-h) / .24),transparent 70%),
+             radial-gradient(55vmax 40vmax at 4% 92%,oklch(.45 .1 calc(var(--amb-h) + 50) / .18),transparent 70%);
+  transition:--amb-h .9s cubic-bezier(.16,1,.3,1)}
+
+/* barra de progresso de leitura */
+.evo-bar{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(0);pointer-events:none;
+  background:linear-gradient(90deg,oklch(.84 .13 var(--amb-h)),oklch(.82 .14 calc(var(--amb-h) + 50)))}
+
+/* índice de capítulos */
+.evo-toc{display:none}
+@media (min-width:1100px){
+  .evo-toc{display:flex;flex-direction:column;gap:2px;position:fixed;right:6px;top:50%;translate:0 -50%;z-index:30}
+  .evo-toc a{position:relative;display:grid;place-items:center;width:28px;height:28px;border-radius:50%}
+  .evo-toc a::before{content:"";width:8px;height:8px;border-radius:99px;background:var(--text-muted);transition:height .28s cubic-bezier(.16,1,.3,1),background-color .2s}
+  .evo-toc a[aria-current]::before{height:22px;background:oklch(.84 .13 var(--amb-h))}
+  .evo-toc span{position:absolute;right:34px;white-space:nowrap;padding:.3rem .7rem;border-radius:99px;font-size:var(--step--1);
+    background:var(--bg-secondary);color:var(--text-primary);box-shadow:0 6px 20px rgb(0 0 0 / .35);opacity:0;translate:6px 0;pointer-events:none;transition:opacity .2s,translate .2s}
+  .evo-toc a:hover span,.evo-toc a:focus-visible span{opacity:1;translate:0 0}
+}
+
+/* próximo case já com a cor dele */
+.nextc{--next-h:170}
+.nextc{background:linear-gradient(120deg,oklch(.3 .07 var(--next-h,170) / .55),transparent 70%)}
+.nextc a{transition:translate .28s cubic-bezier(.16,1,.3,1),color .2s;display:inline-block}
+.nextc a:hover{translate:8px 0;color:oklch(.86 .11 var(--next-h,170))}
+
+@media (prefers-reduced-motion:no-preference){
+  .case-hero .display,.case-hero .lede{animation:evo-up .8s cubic-bezier(.16,1,.3,1) both}
+  .case-hero .lede{animation-delay:.12s}
+  .case-hero .case-phones img{animation:evo-up 1s cubic-bezier(.16,1,.3,1) .2s both}
+  .case-hero .case-phones img:nth-child(2){animation-delay:.3s}
+  .case-hero .case-phones img:nth-child(3){animation-delay:.4s}
+  .shots li:not([hidden]){animation:evo-pop .45s cubic-bezier(.16,1,.3,1) both}
+  .shots li:nth-child(3n+2){animation-delay:.05s}.shots li:nth-child(3n){animation-delay:.1s}
+  @supports (animation-timeline:view()){
+    .pc .stage img{animation:evo-rise linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    .pc--strip .strip img:nth-child(even){animation-name:evo-rise2}
+    .ab,.decs>div,.nota figure{animation:evo-in linear both;animation-timeline:view();animation-range:entry 5% entry 70%}
+    .sec .h2{animation:evo-wipe linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  }
+}
+@keyframes evo-up{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+@keyframes evo-pop{from{opacity:0;scale:.94}to{opacity:1;scale:1}}
+@keyframes evo-rise{from{translate:0 40px;scale:.96}to{translate:0 0;scale:1}}
+@keyframes evo-rise2{from{translate:0 90px;scale:.94}to{translate:0 0;scale:1}}
+@keyframes evo-in{from{opacity:0;translate:0 48px}to{opacity:1;translate:0 0}}
+@keyframes evo-wipe{from{clip-path:inset(0 100% -20% 0)}to{clip-path:inset(0 0 -20% 0)}}
+
+/* protótipo navegável */
+.proto{display:grid;gap:var(--s-7);margin-top:var(--s-6);align-items:center}
+@media (min-width:860px){.proto{grid-template-columns:minmax(0,360px) minmax(0,1fr)}}
+.proto-phone{position:relative;width:min(100%,340px);margin-inline:auto;padding:10px;border-radius:40px;background:var(--bg-secondary);
+  box-shadow:0 30px 70px rgb(0 0 0 / .45),0 0 0 1px var(--border-strong),0 0 90px oklch(.5 .12 var(--amb-h) / .35)}
+.proto-screen{position:relative;border-radius:30px;overflow:hidden;background:#fff;aspect-ratio:360/800}
+.proto-screen img{display:block;width:100%;height:100%;object-fit:cover}
+.proto-screen img.in{animation:evo-slide .32s cubic-bezier(.16,1,.3,1)}
+.proto-screen img.back{animation-name:evo-slide-back}
+@keyframes evo-slide{from{translate:10% 0;opacity:.2}to{translate:0 0;opacity:1}}
+@keyframes evo-slide-back{from{translate:-10% 0;opacity:.2}to{translate:0 0;opacity:1}}
+@media (prefers-reduced-motion:reduce){.proto-screen img.in{animation:none}}
+.proto-hot{position:absolute;border:0;padding:0;margin:0;background:transparent;border-radius:12px;cursor:pointer;min-height:24px}
+.proto-hot:hover{background:rgb(23 103 184 / .12)}
+.proto-hot:focus-visible{outline:3px solid #1767b8;outline-offset:1px}
+.proto.show .proto-hot,.proto-hot.hint{box-shadow:inset 0 0 0 2px #1767b8;background:rgb(23 103 184 / .12)}
+.proto-side{display:flex;flex-direction:column;gap:var(--s-5);align-items:flex-start}
+.proto-name{font:var(--w-display) var(--step-2)/1.1 var(--f-display);min-height:2.2em}
+.proto-row{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.proto-note{font-size:var(--step--1);color:var(--text-secondary);max-width:48ch}
