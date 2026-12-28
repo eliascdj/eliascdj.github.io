@@ -253,10 +253,10 @@ html:not(.js) .rail-tabs{display:none}html:not(.js) .rail-panel[hidden]{display:
 @media (hover:hover){.pc--layers:hover .win:nth-child(1){transform:translate(-2%,-2%)}.pc--layers:hover .win:nth-child(3){transform:translate(2%,2%)}}
 
 /* C. AppAnjo: faixa horizontal de telas, rolável, em tom quente */
-.pc--strip .pc-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s-5) var(--s-6);align-items:end;margin-bottom:var(--s-6)}
+.pc--strip .pc-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s-5) var(--s-6);align-items:start;margin-bottom:var(--s-6)}
 .pc--strip .pc-head{grid-column:1 / span 7}.pc--strip .pc-text{grid-column:8 / -1}
 .pc--strip .stage{padding:var(--s-7) 0}
-.strip{display:flex;gap:var(--s-5);overflow-x:auto;padding:0 var(--gutter) var(--s-3);scroll-snap-type:x proximity;scrollbar-color:var(--border-strong) transparent;position:relative;z-index:4}
+.strip{display:flex;gap:var(--s-5);overflow-x:auto;padding:0 var(--gutter) var(--s-3);scroll-snap-type:x proximity;scroll-padding-inline:var(--gutter);scrollbar-color:var(--border-strong) transparent;position:relative;z-index:4}
 .strip:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-4px}
 .strip img{flex:none;inline-size:clamp(190px,21vw,280px);scroll-snap-align:start;transition:transform var(--dur-moderate) var(--ease-entrance)}
 @media (hover:hover){.strip img:hover{transform:translateY(calc(var(--s-3) * -1))}}
