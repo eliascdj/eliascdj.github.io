@@ -57,7 +57,7 @@ if(root){
     if(dir){img.classList.remove("in","back");void img.offsetWidth;img.classList.add("in");if(dir<0)img.classList.add("back")}
     s.hot.forEach(function(h){
       var b=d.createElement("button");b.type="button";b.className="proto-hot";b.setAttribute("aria-label",h[0]);
-      b.style.left=h[1]/3.6+"%";b.style.top=h[2]/8+"%";b.style.width=h[3]/3.6+"%";b.style.height=h[4]/8+"%";
+      b.style.left=h[1]/4.28+"%";b.style.top=h[2]/9.26+"%";b.style.width=h[3]/4.28+"%";b.style.height=h[4]/9.26+"%";
       b.addEventListener("click",function(){stop();go(h[5],true)});box.appendChild(b);
     });
     name.textContent=s.name;bBack.disabled=!hist.length;
